@@ -35,6 +35,6 @@ export function formatDate(dateString: string | Date): string {
 
 export function getWhatsAppLink(customMessage?: string, phoneNumber?: string): string {
   const phone = (phoneNumber || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+8619712020155').replace(/[^\d+]/g, '');
-  const message = customMessage || 'Hello Zahid, I am interested in sourcing products from China. I would like to discuss suppliers and pricing.';
+  const message = customMessage || 'Hello, I am interested in sourcing products from China. I would like to discuss suppliers and pricing.';
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }

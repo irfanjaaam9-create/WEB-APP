@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
-import { Inter, Oswald } from 'next/font/google';
+import { Inter, Manrope } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
-const oswald = Oswald({ subsets: ['latin'], variable: '--font-heading' });
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-heading' });
 
 export const metadata: Metadata = {
-  title: 'Sourcing By ZEE',
-  description: 'Dedicated to build and supply medical machinery for the last 10 years.',
+  title: 'China Machinery Inspection and FAT Support | MachineGate',
+  description: 'MachineGate provides independent supplier verification, production monitoring, factory acceptance support and loading supervision for overseas machinery buyers purchasing from China.',
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${oswald.variable} font-sans antialiased bg-white`}>
+      <body className={`${inter.variable} ${manrope.variable} font-sans antialiased bg-white`}>
         {children}
       </body>
     </html>

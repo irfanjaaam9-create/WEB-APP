@@ -9,12 +9,12 @@
 }
 
 :root {
-  --brand-ink: #171717;
-  --brand-ink-soft: #404040;
-  --brand-panel: #f5f5f4;
-  --brand-line: #e7e5e4;
-  --brand-accent: #d97706;
-  --brand-accent-soft: #f8fafc;
+  --brand-ink: #102A43;
+  --brand-ink-soft: #486581;
+  --brand-panel: #F0F4F8;
+  --brand-line: #e2e8f0;
+  --brand-accent: #F97316;
+  --brand-accent-soft: #fff7ed;
 }
 
 html {
@@ -22,7 +22,7 @@ html {
 }
 
 body {
-  background: #f8f8f7;
+  background: #FFFFFF;
   color: var(--brand-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;

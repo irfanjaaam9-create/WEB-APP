@@ -61,10 +61,10 @@ function ContactPageContent() {
       <div className="bg-white border-b border-slate-200 py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-black font-heading text-slate-900 mb-6">
-            Contact {settings.companyName || 'Our Team'}
+            Contact {settings.companyName || 'MachineGate'}
           </h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Get in touch with our experts for product inquiries, project consultations, or technical support.
+            Discuss your machinery verification, FAT, or loading supervision requirements with our China-based team.
           </p>
         </div>
       </div>
@@ -87,7 +87,7 @@ function ContactPageContent() {
                     </div>
                     <div>
                       <h4 className="text-lg font-bold font-heading mb-1 text-slate-200">Headquarters</h4>
-                      <p className="text-slate-400">{settings.address || 'Address available upon inquiry'}</p>
+                      <p className="text-slate-400">{settings.address || 'China'}</p>
                     </div>
                   </div>
 
@@ -97,9 +97,7 @@ function ContactPageContent() {
                     </div>
                     <div>
                       <h4 className="text-lg font-bold font-heading mb-1 text-slate-200">Phone / WhatsApp</h4>
-                      <p className="text-slate-400">{settings.contactPhone || settings.whatsapp || 'Phone available upon inquiry'}</p>
-                      {settings.contactPhone2 && <p className="text-slate-400">{settings.contactPhone2}</p>}
-                      {settings.officeHours && <p className="text-slate-400 mt-1 text-sm">{settings.officeHours}</p>}
+                      <p className="text-slate-400">{settings.contactPhone || settings.whatsapp || 'Available upon inquiry'}</p>
                     </div>
                   </div>
 
@@ -109,7 +107,7 @@ function ContactPageContent() {
                     </div>
                     <div>
                       <h4 className="text-lg font-bold font-heading mb-1 text-slate-200">Email</h4>
-                      <p className="text-slate-400">{settings.contactEmail || 'Email available upon inquiry'}</p>
+                      <p className="text-slate-400">{settings.contactEmail || 'projects@machinegatechina.com'}</p>
                     </div>
                   </div>
                 </div>
@@ -118,7 +116,7 @@ function ContactPageContent() {
 
             {/* Form */}
             <div className="p-8 md:p-12">
-              <h3 className="text-2xl font-black font-heading text-slate-900 mb-2">Send us a message</h3>
+              <h3 className="text-2xl font-black font-heading text-slate-900 mb-2">Project Request</h3>
               <p className="text-slate-500 mb-8">Fill out the form below and we will reply within 12 hours.</p>
 
               {success ? (
@@ -127,7 +125,7 @@ function ContactPageContent() {
                     <Send className="w-8 h-8 text-green-600" />
                   </div>
                   <h4 className="text-xl font-bold mb-2 font-heading">Inquiry Submitted Successfully!</h4>
-                  <p className="text-green-600/80">Thank you for contacting ZOY Medical Technology. Our sales engineer will be in touch with you shortly.</p>
+                  <p className="text-green-600/80">Thank you for contacting MachineGate. We will be in touch with you shortly.</p>
                   <button onClick={() => setSuccess(false)} className="mt-6 btn-outline text-green-700 border-green-200 hover:bg-green-100">
                     Send Another Message
                   </button>
@@ -142,30 +140,94 @@ function ContactPageContent() {
                       <input name="fullName" required className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Email Address *</label>
-                      <input name="email" type="email" required className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Company Name *</label>
+                      <input name="company" required className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phone Number</label>
-                      <input name="phone" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Business Email *</label>
+                      <input name="email" type="email" required className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Company Name</label>
-                      <input name="company" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">WhatsApp Number</label>
+                      <input name="whatsappNumber" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Country</label>
+                      <input name="country" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Machinery Type</label>
+                      <input name="machineryType" defaultValue={initialProduct} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Product Interest</label>
-                    <input name="productRef" defaultValue={initialProduct} placeholder="e.g. PSA Oxygen Generator" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Chinese Supplier Name</label>
+                    <input name="supplierName" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Current Project Stage</label>
+                      <select name="projectStage" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                        <option value="">Select stage...</option>
+                        <option value="Researching">Researching / Comparing Quotes</option>
+                        <option value="Negotiating">Negotiating Contract</option>
+                        <option value="In Production">In Production</option>
+                        <option value="Ready for FAT">Ready for FAT</option>
+                        <option value="Ready to Ship">Ready to Ship</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Required Service</label>
+                      <select name="requiredService" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                        <option value="">Select service...</option>
+                        <option value="Machinery Risk Review">Machinery Risk Review</option>
+                        <option value="Factory Verification">Factory Verification</option>
+                        <option value="Production Monitoring">Production Monitoring</option>
+                        <option value="FAT Support">FAT Support</option>
+                        <option value="Loading Supervision">Loading Supervision</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Deposit Paid?</label>
+                      <div className="flex gap-4 mt-2">
+                        <label className="flex items-center gap-2 text-sm"><input type="radio" name="depositPaid" value="yes" /> Yes</label>
+                        <label className="flex items-center gap-2 text-sm"><input type="radio" name="depositPaid" value="no" defaultChecked /> No</label>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Balance Pending?</label>
+                      <div className="flex gap-4 mt-2">
+                        <label className="flex items-center gap-2 text-sm"><input type="radio" name="balancePending" value="yes" /> Yes</label>
+                        <label className="flex items-center gap-2 text-sm"><input type="radio" name="balancePending" value="no" defaultChecked /> No</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Expected Shipment Date</label>
+                      <input name="shipmentDate" type="date" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">File Upload (Specs / Proforma)</label>
+                      <input name="fileUpload" type="file" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" />
+                    </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Your Requirements *</label>
-                    <textarea name="message" required rows={5} placeholder="Please describe your project needs, required capacity, purity, or any other specifications..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"></textarea>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Additional Details *</label>
+                    <textarea name="message" required rows={4} placeholder="Any specific concerns or details about the machinery..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"></textarea>
                   </div>
 
                   <button disabled={isSubmitting} type="submit" className="w-full btn-primary py-4 text-base">

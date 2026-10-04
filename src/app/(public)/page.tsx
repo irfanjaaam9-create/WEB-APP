@@ -32,10 +32,12 @@ export default async function HomePage() {
     : [
         {
           imageUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2000',
-          title: settings.companyTagline || 'Dedicated to Oxygen Generation For 10+ Years',
-          subtitle: 'More than 10 Patents • 2000m² production workshop • Professional R&D team',
-          ctaText: 'View Products',
-          ctaLink: '/products'
+          title: settings.companyTagline || 'Verify your machinery before final payment and shipment.',
+          subtitle: 'MachineGate provides independent supplier verification, production monitoring, factory acceptance support and loading supervision for overseas machinery buyers purchasing from China.',
+          ctaText: 'Request a Machinery Risk Review',
+          ctaLink: '/machinery-risk-review',
+          ctaText2: 'Discuss an Active Project',
+          ctaLink2: '/contact'
         }
       ];
 
@@ -68,10 +70,10 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-6">
-              {settings.homeIntroTitle || 'Reliable manufacturing and sourcing from China for industrial equipment buyers'}
+              {settings.homeIntroTitle || 'Verify your machinery before final payment and shipment.'}
             </h2>
             <p className="text-lg text-slate-600">
-              {settings.homeIntroBody || 'We help companies source machinery, industrial systems, and production equipment with verified factories, direct communication, and practical export support.'}
+              {settings.homeIntroBody || 'MachineGate provides independent supplier verification, production monitoring, factory acceptance support and loading supervision for overseas machinery buyers purchasing from China.'}
             </p>
           </div>
 
@@ -101,10 +103,10 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-6 text-white">
-                {settings.capabilitiesTitle || 'Reliable Manufacturing & Quality Control'}
+                {settings.capabilitiesTitle || 'Independent Verification & Quality Control'}
               </h2>
               <p className="text-lg text-white/80 mb-8 leading-relaxed">
-                {settings.capabilitiesBody || 'ZOY Medical Technology is a professional manufacturer engaged in the research, development, production, sale and service of PSA oxygen generators and hyperbaric oxygen chambers.'}
+                {settings.capabilitiesBody || 'MachineGate is your independent partner on the ground in China, ensuring that your machinery meets all specifications and quality standards before it leaves the factory.'}
               </p>
               
               <div className="space-y-4 mb-10">

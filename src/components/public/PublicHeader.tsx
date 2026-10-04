@@ -17,9 +17,13 @@ export default function PublicHeader({ settings }: PublicHeaderProps) {
     ? settings.navItems
     : [
         { label: 'Home', href: '/' },
-        { label: 'About', href: '/about' },
-        { label: 'Products', href: '/products' },
-        { label: 'Cases', href: '/cases' },
+        { label: 'Machinery Risk Review', href: '/machinery-risk-review' },
+        { label: 'Factory Verification', href: '/factory-verification' },
+        { label: 'Production Monitoring', href: '/production-monitoring' },
+        { label: 'FAT Support', href: '/fat-support' },
+        { label: 'Loading Supervision', href: '/loading-supervision' },
+        { label: 'Case Studies', href: '/cases' },
+        { label: 'About MachineGate', href: '/about' },
         { label: 'Contact', href: '/contact' },
       ]).map((item) => ({
         name: item.label,
@@ -31,16 +35,16 @@ export default function PublicHeader({ settings }: PublicHeaderProps) {
       <div className="hidden border-b border-stone-200 bg-stone-950 px-4 py-2 text-[11px] text-stone-300 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <div className="flex items-center gap-6">
-            <a href={`mailto:${settings?.contactEmail || 'info@zoy-tech.com'}`} className="flex items-center gap-2 hover:text-white">
+            <a href={`mailto:${settings?.contactEmail || 'projects@machinegatechina.com'}`} className="flex items-center gap-2 hover:text-white">
               <Mail className="h-3.5 w-3.5" />
-              {settings?.contactEmail || 'info@zoy-tech.com'}
+              {settings?.contactEmail || 'projects@machinegatechina.com'}
             </a>
             <a href={`tel:${settings?.contactPhone || '+86 15307600828'}`} className="flex items-center gap-2 hover:text-white">
               <Phone className="h-3.5 w-3.5" />
               {settings?.contactPhone || '+86 15307600828'}
             </a>
           </div>
-          <span className="uppercase tracking-[0.2em] text-stone-400">Factory sourcing • quality control • export support</span>
+          <span className="uppercase tracking-[0.2em] text-stone-400">Evidence before payment. Control before shipment.</span>
         </div>
       </div>
 
@@ -54,8 +58,8 @@ export default function PublicHeader({ settings }: PublicHeaderProps) {
             </div>
           )}
           <div>
-            <div className="text-lg font-black tracking-tight text-stone-900">{settings?.companyName || 'Source by Zahid'}</div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-500">Industrial supply</div>
+            <div className="text-lg font-black tracking-tight text-stone-900">{settings?.companyName || 'MachineGate'}</div>
+            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-500">Project Desk</div>
           </div>
         </Link>
 

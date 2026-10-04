@@ -10,6 +10,8 @@ interface Slide {
   subtitle?: string;
   ctaText?: string;
   ctaLink?: string;
+  ctaText2?: string;
+  ctaLink2?: string;
 }
 
 interface HeroCarouselProps {
@@ -73,11 +75,18 @@ export default function HeroCarousel({ slides, compact = false }: HeroCarouselPr
                     {slide.subtitle}
                   </p>
                 )}
-                {slide.ctaText && (
-                  <Link href={slide.ctaLink || '/contact'} className="btn-primary">
-                    {slide.ctaText}
-                  </Link>
-                )}
+                <div className="flex flex-wrap gap-4 mt-2">
+                  {slide.ctaText && (
+                    <Link href={slide.ctaLink || '/contact'} className="btn-primary">
+                      {slide.ctaText}
+                    </Link>
+                  )}
+                  {slide.ctaText2 && (
+                    <Link href={slide.ctaLink2 || '/contact'} className="btn-outline">
+                      {slide.ctaText2}
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </div>

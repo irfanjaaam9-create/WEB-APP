@@ -4,7 +4,7 @@ import { MapPin, MessageSquare, ShieldCheck, Send, Phone } from 'lucide-react';
 import { getWhatsAppLink } from '@/lib/utils';
 
 export default function AboutPage() {
-  const whatsapp = getWhatsAppLink('Hello Zahid, I would like to discuss working directly with you on China sourcing.');
+  const whatsapp = getWhatsAppLink('Hello, I would like to discuss working directly with MachineGate on China sourcing.');
 
   return (
     <div style={{ paddingTop: '60px', background: '#f5f5f4', minHeight: '100vh' }}>
@@ -12,17 +12,17 @@ export default function AboutPage() {
       {/* Page Header */}
       <div style={{ background: '#fff', borderBottom: '1px solid #e7e5e4', padding: '48px 0 44px' }}>
         <div className="container-xl" style={{ maxWidth: '800px' }}>
-          <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#1d4ed8', display: 'block', marginBottom: '12px' }}>
+          <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#F97316', display: 'block', marginBottom: '12px' }}>
             On-Ground Partner in China
           </span>
           <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', fontWeight: 800, color: '#1c1917', letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: '16px' }}>
-            "Hi, I'm Zahid — the person behind Source by Zahid."
+            Your Independent Verification Partner in China
           </h1>
           <p style={{ fontSize: '16px', color: '#57534e', lineHeight: 1.7, maxWidth: '640px' }}>
-            I am based on the ground in China and work directly with international buyers, brand owners, importers, and procurement managers across Australia, Europe, North America, and Asia.
+            We are based on the ground in China and work directly with international buyers, brand owners, importers, and procurement managers.
           </p>
           <p style={{ fontSize: '14px', color: '#78716c', lineHeight: 1.7, maxWidth: '640px', marginTop: '12px' }}>
-            Sourcing from China requires clear communication, factory verification, unit price comparison, sample coordination, and local follow-up. I bridge that gap by communicating with factories directly in Mandarin on your behalf.
+            Sourcing machinery from China requires clear communication, factory verification, and quality control. MachineGate bridges that gap by acting as your independent eyes and ears on the ground.
           </p>
         </div>
       </div>
@@ -43,8 +43,8 @@ export default function AboutPage() {
             },
             {
               icon: ShieldCheck,
-              title: 'Work Directly With Zahid',
-              body: 'You deal directly with me. No account managers, no bureaucracy. Transparent service scopes confirmed before work begins.',
+              title: 'Independent and Objective',
+              body: 'We are completely independent from the factories. Our only loyalty is to you, ensuring your equipment meets all specifications.',
             },
           ].map(({ icon: Icon, title, body }, i) => (
             <div key={i} style={{ background: '#fff', border: '1px solid #e7e5e4', borderRadius: '12px', padding: '24px' }}>
