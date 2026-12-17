@@ -6,6 +6,8 @@ import CtaBand from './CtaBand';
 import { serviceContent } from '@/lib/services-content';
 import { services } from '@/lib/catalog';
 import { getPublicSettings } from '@/lib/public-data';
+import FaqSection from './FaqSection';
+import { serviceFaqs } from '@/lib/faq-content';
 
 export default async function ServicePage({ slug }: { slug: keyof typeof serviceContent | string }) {
   const s = serviceContent[slug];
@@ -58,6 +60,8 @@ export default async function ServicePage({ slug }: { slug: keyof typeof service
           </div>
         </div>
       </section>
+
+      <FaqSection faqs={serviceFaqs[s.slug] || []} title={`${s.name}: common questions.`} />
 
       <section className="border-t border-line bg-paper-2 py-16">
         <div className="shell">

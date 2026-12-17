@@ -10,7 +10,8 @@ import CtaBand from '@/components/site/CtaBand';
 import { getPublicSettings, getPublishedCases, mergeCategories } from '@/lib/public-data';
 import { getCategory, services } from '@/lib/catalog';
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/seo';
+import { faqSchema, pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -417,6 +418,7 @@ export default async function HomePage() {
 
       {/* FAQ */}
       <section className="border-t border-line bg-paper py-24 md:py-32">
+        <JsonLd data={faqSchema(faqs)} />
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="eyebrow flex items-center gap-3 text-steel"><span className="text-signal">08</span><span className="h-px w-8 bg-ink/30" /> Questions</div>

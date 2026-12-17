@@ -10,6 +10,8 @@ import { categorySlugsFor, getPublicSettings, getPublishedProducts, mergeCategor
 import { machineryCategories } from '@/lib/catalog';
 import { categorySeo, pageMeta, snippet, breadcrumbSchema, absoluteUrl, SITE_URL } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
+import FaqSection from '@/components/site/FaqSection';
+import { categoryFaqs } from '@/lib/faq-content';
 
 export const revalidate = 60;
 
@@ -228,6 +230,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
       )}
+
+      <FaqSection
+        faqs={categoryFaqs[category.slug] || []}
+        title={`${category.name}: buyer questions.`}
+        intro="Straight answers on buying this equipment from China. Anything specific to your project, ask us directly."
+      />
 
       {/* Admin-managed items */}
       {(adminMachines.length > 0 || products.length > 0) && (

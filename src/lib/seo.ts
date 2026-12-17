@@ -122,3 +122,16 @@ export function pageMeta({
     twitter: { card: 'summary_large_image' as const, title: fullTitle, description, images: images.map((i) => i.url) },
   };
 }
+
+/** FAQPage structured data. Only use for questions that are also visible on the page. */
+export function faqSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
