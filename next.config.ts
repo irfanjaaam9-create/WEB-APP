@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
       { source: '/machinery/pallet-making', destination: '/equipment/wood-pallet-machines', permanent: true },
       { source: '/machinery/biomass-pellet', destination: '/equipment/biomass-pellet-lines', permanent: true },
       { source: '/machinery/:slug', destination: '/equipment/:slug', permanent: true },
+      { source: '/equipment/pallet-making', destination: '/equipment/wood-pallet-machines', permanent: true },
+      { source: '/equipment/biomass-pellet', destination: '/equipment/biomass-pellet-lines', permanent: true },
     ];
   },
 };

@@ -123,7 +123,11 @@ export default async function HomePage() {
 
   const slides: HeroSlide[] = [
     ...heroSlides,
-    ...settings.heroSlides.map((s) => ({ label: s.title.slice(0, 28), title: s.title, subtitle: s.subtitle, image: s.imageUrl, href: s.ctaLink, cta: s.ctaText })),
+    // Slides added in the admin panel follow the curated ones. A slide whose title is only the
+    // brand name says nothing to a buyer, so it is left out; give it a descriptive title to show it.
+    ...settings.heroSlides
+      .filter((s) => s.imageUrl && s.title.trim() && !/^machine\s*gate$/i.test(s.title.trim()))
+      .map((s) => ({ label: s.title.slice(0, 28), title: s.title, subtitle: s.subtitle, image: s.imageUrl, href: s.ctaLink, cta: s.ctaText })),
   ];
 
   return (

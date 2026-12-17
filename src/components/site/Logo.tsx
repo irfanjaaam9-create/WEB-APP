@@ -1,11 +1,20 @@
 import Link from 'next/link';
 
+/** Trims the white margin around an uploaded Cloudinary logo so it reads at header size. */
+function fitLogo(url: string) {
+  return url.includes('res.cloudinary.com') && url.includes('/image/upload/v')
+    ? url.replace('/image/upload/', '/image/upload/e_trim:10/c_scale,h_160/')
+    : url;
+}
+
 export default function Logo({ light = false, logoUrl }: { light?: boolean; logoUrl?: string }) {
   return (
     <Link href="/" className="group flex items-center gap-3" aria-label="MachineGate home">
       {logoUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={logoUrl} alt="MachineGate" className="h-9 w-auto" />
+        <span className="flex items-center rounded-[3px] bg-white px-2 py-1 shadow-[0_0_0_1px_rgba(15,20,24,0.06)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={fitLogo(logoUrl)} alt="MachineGate" className="h-9 w-auto" />
+        </span>
       ) : (
         <>
           <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden>

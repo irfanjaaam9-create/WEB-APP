@@ -6,7 +6,7 @@ import PageHero from '@/components/site/PageHero';
 import Reveal from '@/components/site/Reveal';
 import MediaCarousel from '@/components/site/MediaCarousel';
 import CtaBand from '@/components/site/CtaBand';
-import { getPublicSettings, getPublishedProducts, mergeCategories } from '@/lib/public-data';
+import { categorySlugsFor, getPublicSettings, getPublishedProducts, mergeCategories } from '@/lib/public-data';
 import { machineryCategories } from '@/lib/catalog';
 
 export const revalidate = 60;
@@ -30,7 +30,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const category = categories[index];
 
   const adminMachines = settings.adminMachines.filter((m) => category.adminId && m.categoryId === category.adminId);
-  const products = await getPublishedProducts({ category: slug });
+  const products = await getPublishedProducts({ category: { $in: categorySlugsFor(slug) } });
   const next = categories[(index + 1) % categories.length];
   const heroVideo = category.media?.find((m) => m.type === 'video');
   const isProductShot = category.image?.includes('/hem-');

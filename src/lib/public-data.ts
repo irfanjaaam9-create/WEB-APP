@@ -121,16 +121,34 @@ export async function getPublicSettings(): Promise<PublicSettings> {
 }
 
 /** Built-in categories, enriched with anything added in the admin "Machinery" section. */
+/**
+ * Older admin categories that cover the same products as a curated category.
+ * They are folded into the curated page instead of being listed twice.
+ */
+const LEGACY_CATEGORY_ALIASES: Record<string, string> = {
+  'pallet-making': 'wood-pallet-machines',
+  'biomass-pellet': 'biomass-pellet-lines',
+};
+
+/** The category slug plus any older admin slugs that point to it. */
+export function categorySlugsFor(slug: string): string[] {
+  return [slug, ...Object.keys(LEGACY_CATEGORY_ALIASES).filter((legacy) => LEGACY_CATEGORY_ALIASES[legacy] === slug)];
+}
+
 export function mergeCategories(settings: PublicSettings): MachineryCategory[] {
   const merged = machineryCategories.map((category) => {
     const admin = settings.adminCategories.find((c) => c.slug === category.slug);
-    return admin
-      ? { ...category, adminId: admin.id, image: admin.featuredImage || category.image, overview: admin.overview || category.overview }
-      : category;
+    if (admin) {
+      return { ...category, adminId: admin.id, image: admin.featuredImage || category.image, overview: admin.overview || category.overview };
+    }
+    // Keep the curated text and photos, but link the older admin category so its machines still show here.
+    const legacy = settings.adminCategories.find((c) => LEGACY_CATEGORY_ALIASES[c.slug] === category.slug);
+    return legacy ? { ...category, adminId: legacy.id } : category;
   });
 
   for (const admin of settings.adminCategories) {
     if (merged.some((c) => c.slug === admin.slug)) continue;
+    if (LEGACY_CATEGORY_ALIASES[admin.slug]) continue;
     if (LEGACY_PATTERN.test(`${admin.name} ${admin.overview}`)) continue;
     merged.splice(merged.length - 1, 0, {
       slug: admin.slug,
