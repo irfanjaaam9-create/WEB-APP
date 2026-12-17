@@ -6,7 +6,10 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swa
 const archivo = Archivo({ subsets: ['latin'], variable: '--font-heading', display: 'swap', axes: ['wdth'] });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['400', '500'] });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://machinegatechina.com';
+// Link previews (WhatsApp, LinkedIn, email) need the public address. A localhost value left in
+// the hosting settings would break them, so it falls back to the live domain.
+const envSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const siteUrl = envSiteUrl && !/localhost|127\.0\.0\.1/.test(envSiteUrl) ? envSiteUrl : 'https://www.machinegatechina.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
