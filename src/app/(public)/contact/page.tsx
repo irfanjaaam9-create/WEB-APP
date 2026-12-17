@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Mail, MessageCircle, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, MessageCircle, MessagesSquare, Phone, MapPin, Clock } from 'lucide-react';
 import PageHero from '@/components/site/PageHero';
 import InquiryForm from '@/components/site/InquiryForm';
 import { getPublicSettings, mergeCategories, whatsappHref } from '@/lib/public-data';
@@ -19,6 +19,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const product = one(sp.product);
   const service = one(sp.service);
   const wa = whatsappHref(settings.whatsapp, 'Hello MachineGate, I have a machinery requirement.');
+  const emails = [
+    { label: 'Quotes and new projects', address: settings.contactEmail },
+    { label: 'General enquiries', address: settings.generalEmail },
+    { label: 'After-sales support', address: settings.supportEmail },
+    { label: 'Talk to Saim directly', address: settings.directEmail },
+  ].filter((e, i, all) => e.address && all.findIndex((x) => x.address === e.address) === i);
 
   return (
     <>
@@ -45,18 +51,28 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <aside className="pt-12 lg:col-span-4 lg:pt-20">
             <div className="eyebrow text-steel">Direct contact</div>
             <ul className="mt-6 divide-y divide-line border-y border-line">
-              <li>
-                <a href={`mailto:${settings.contactEmail}`} className="flex items-center gap-4 py-5 hover:text-signal-deep">
-                  <Mail className="h-5 w-5 text-steel" /> <span className="font-medium">{settings.contactEmail}</span>
-                </a>
-              </li>
               {wa && (
                 <li>
-                  <a href={wa} target="_blank" rel="noreferrer" className="flex items-center gap-4 py-5 hover:text-signal-deep">
-                    <MessageCircle className="h-5 w-5 text-steel" /> <span className="font-medium">WhatsApp {settings.whatsapp}</span>
+                  <a href={wa} target="_blank" rel="noreferrer" className="flex items-start gap-4 py-5 hover:text-signal-deep">
+                    <MessageCircle className="mt-0.5 h-5 w-5 text-[#1faa53]" />
+                    <span><span className="block text-xs uppercase tracking-[0.14em] text-steel">WhatsApp, fastest reply</span><span className="font-medium">{settings.whatsapp}</span></span>
                   </a>
                 </li>
               )}
+              {settings.wechat && (
+                <li className="flex items-start gap-4 py-5">
+                  <MessagesSquare className="mt-0.5 h-5 w-5 text-[#07c160]" />
+                  <span><span className="block text-xs uppercase tracking-[0.14em] text-steel">WeChat</span><span className="font-medium select-all">{settings.wechat}</span></span>
+                </li>
+              )}
+              {emails.map((e) => (
+                <li key={e.address}>
+                  <a href={`mailto:${e.address}`} className="flex items-start gap-4 py-5 hover:text-signal-deep">
+                    <Mail className="mt-0.5 h-5 w-5 text-steel" />
+                    <span><span className="block text-xs uppercase tracking-[0.14em] text-steel">{e.label}</span><span className="font-medium break-all">{e.address}</span></span>
+                  </a>
+                </li>
+              ))}
               {settings.contactPhone && (
                 <li>
                   <a href={`tel:${settings.contactPhone}`} className="flex items-center gap-4 py-5 hover:text-signal-deep">

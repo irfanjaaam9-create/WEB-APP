@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, ChevronDown, Menu, X, Mail } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, X, Mail, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
 
 type NavCategory = { slug: string; name: string; short: string };
@@ -13,12 +13,14 @@ type Props = {
   categories: NavCategory[];
   services: NavService[];
   email: string;
+  whatsapp?: string;
+  whatsappHref?: string;
 };
 
 // Pages whose first section is light: the header starts solid there.
 const SOLID_PATHS = ['/terms', '/privacy-policy'];
 
-export default function SiteHeader({ categories, services, email }: Props) {
+export default function SiteHeader({ categories, services, email, whatsapp, whatsappHref }: Props) {
   const pathname = usePathname() || '/';
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<null | 'products' | 'services'>(null);
@@ -58,6 +60,11 @@ export default function SiteHeader({ categories, services, email }: Props) {
           <span>36.07° N · 120.38° E — Qingdao, Shandong, China</span>
           <div className="flex items-center gap-6">
             <span>English · 中文</span>
+            {whatsapp && whatsappHref && (
+              <a href={whatsappHref} target="_blank" rel="noreferrer" className="flex items-center gap-2 normal-case tracking-normal hover:text-signal">
+                <MessageCircle className="h-3 w-3" /> WhatsApp {whatsapp}
+              </a>
+            )}
             <a href={`mailto:${email}`} className="flex items-center gap-2 normal-case tracking-normal hover:text-signal">
               <Mail className="h-3 w-3" /> {email}
             </a>

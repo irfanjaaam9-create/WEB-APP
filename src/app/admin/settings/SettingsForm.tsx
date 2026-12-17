@@ -176,6 +176,10 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
       contactEmail: formData.get('contactEmail'),
       contactPhone: formData.get('contactPhone'),
       whatsapp: formData.get('whatsapp'),
+      wechat: formData.get('wechat'),
+      generalEmail: formData.get('generalEmail'),
+      supportEmail: formData.get('supportEmail'),
+      directEmail: formData.get('directEmail'),
       address: formData.get('address'),
       officeHours: formData.get('officeHours'),
       facebook: formData.get('facebook'),
@@ -317,7 +321,7 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
         <h2 className="text-xl font-bold font-heading mb-4 border-b border-slate-100 pb-2">Contact Information</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="admin-label mb-2 block">Contact Email</label>
+            <label className="admin-label mb-2 block">Main Contact Email (quotes and projects)</label>
             <input name="contactEmail" defaultValue={initialData.contactEmail} className="admin-input" />
           </div>
           <div>
@@ -327,6 +331,22 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
           <div>
             <label className="admin-label mb-2 block">WhatsApp Number (inc. country code)</label>
             <input name="whatsapp" defaultValue={initialData.whatsapp} className="admin-input" />
+          </div>
+          <div>
+            <label className="admin-label mb-2 block">WeChat ID or number</label>
+            <input name="wechat" defaultValue={initialData.wechat} className="admin-input" />
+          </div>
+          <div>
+            <label className="admin-label mb-2 block">General Enquiries Email</label>
+            <input name="generalEmail" defaultValue={initialData.generalEmail} placeholder="contact@machinegatechina.com" className="admin-input" />
+          </div>
+          <div>
+            <label className="admin-label mb-2 block">After-sales Support Email</label>
+            <input name="supportEmail" defaultValue={initialData.supportEmail} placeholder="support@machinegatechina.com" className="admin-input" />
+          </div>
+          <div>
+            <label className="admin-label mb-2 block">Direct Email (Saim)</label>
+            <input name="directEmail" defaultValue={initialData.directEmail} placeholder="saim@machinegatechina.com" className="admin-input" />
           </div>
           <div>
             <label className="admin-label mb-2 block">Headquarters Address</label>

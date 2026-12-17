@@ -49,6 +49,10 @@ export type PublicSettings = {
   contactPhone: string;
   contactPhone2: string;
   whatsapp: string;
+  wechat: string;
+  generalEmail: string;
+  supportEmail: string;
+  directEmail: string;
   address: string;
   officeHours: string;
   linkedin: string;
@@ -67,7 +71,12 @@ const defaults: PublicSettings = {
   contactEmail: DEFAULT_EMAIL,
   contactPhone: '',
   contactPhone2: '',
-  whatsapp: '',
+  // Used until the matching field is filled in under Admin > Site Settings.
+  whatsapp: '+86 197 1202 0155',
+  wechat: '+86 197 1202 0155',
+  generalEmail: 'contact@machinegatechina.com',
+  supportEmail: 'support@machinegatechina.com',
+  directEmail: 'saim@machinegatechina.com',
   address: 'Qingdao, Shandong, China',
   officeHours: 'Mon to Sat, 9:00 to 18:00 China Standard Time (GMT+8)',
   linkedin: '',
@@ -98,7 +107,11 @@ export async function getPublicSettings(): Promise<PublicSettings> {
       contactEmail: clean(s.contactEmail, defaults.contactEmail),
       contactPhone: clean(s.contactPhone),
       contactPhone2: clean(s.contactPhone2),
-      whatsapp: clean(s.whatsapp),
+      whatsapp: clean(s.whatsapp, defaults.whatsapp),
+      wechat: clean(s.wechat, defaults.wechat),
+      generalEmail: clean(s.generalEmail, defaults.generalEmail),
+      supportEmail: clean(s.supportEmail, defaults.supportEmail),
+      directEmail: clean(s.directEmail, defaults.directEmail),
       address: clean(s.address, defaults.address),
       officeHours: clean(s.officeHours, defaults.officeHours),
       linkedin: clean(s.linkedin),

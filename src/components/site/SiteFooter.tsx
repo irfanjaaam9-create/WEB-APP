@@ -34,6 +34,16 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
               {wa && (
                 <a href={wa} target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white">WhatsApp {settings.whatsapp}</a>
               )}
+              {settings.wechat && <p className="text-white/70">WeChat {settings.wechat}</p>}
+              <ul className="space-y-1 pt-2 text-sm text-white/55">
+                {[
+                  ['General', settings.generalEmail],
+                  ['Support', settings.supportEmail],
+                  ['Saim', settings.directEmail],
+                ].filter(([, a]) => a && a !== settings.contactEmail).map(([label, a]) => (
+                  <li key={a}><span className="inline-block w-16 text-white/35">{label}</span><a href={`mailto:${a}`} className="hover:text-white">{a}</a></li>
+                ))}
+              </ul>
             </div>
           </div>
 

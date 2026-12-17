@@ -15,6 +15,8 @@ export default async function PublicLayout({ children }: { children: React.React
         categories={categories.map(({ slug, name, short }) => ({ slug, name, short }))}
         services={services}
         email={settings.contactEmail}
+        whatsapp={settings.whatsapp}
+        whatsappHref={whatsappHref(settings.whatsapp, 'Hello MachineGate, I have a machinery requirement.')}
       />
       <main className="flex-grow">{children}</main>
       <SiteFooter settings={settings} categories={categories} />

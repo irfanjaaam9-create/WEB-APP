@@ -89,6 +89,10 @@ export interface ISiteSettings extends Document {
   contactPhone: string;
   contactPhone2?: string;
   whatsapp: string;
+  wechat?: string;
+  generalEmail?: string;
+  supportEmail?: string;
+  directEmail?: string;
   linkedin?: string;
   facebook?: string;
   youtube?: string;
@@ -176,6 +180,10 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
     contactPhone: { type: String, default: '' },
     contactPhone2: { type: String, default: '' },
     whatsapp: { type: String, default: '' },
+    wechat: { type: String, default: '' },
+    generalEmail: { type: String, default: '' },
+    supportEmail: { type: String, default: '' },
+    directEmail: { type: String, default: '' },
     linkedin: { type: String, default: '' },
     facebook: { type: String, default: '' },
     youtube: { type: String, default: '' },
