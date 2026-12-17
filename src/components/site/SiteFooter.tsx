@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import Logo from './Logo';
 import type { PublicSettings } from '@/lib/public-data';
 import { whatsappHref } from '@/lib/public-data';
@@ -25,9 +24,6 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
               A China-based sourcing and export partner. We find the right manufacturer, negotiate on your behalf, check every machine on the factory floor and ship it to you.
             </p>
             <div className="mt-10 space-y-3">
-              <a href={`mailto:${settings.contactEmail}`} className="group flex items-center gap-3 font-heading text-2xl font-medium tracking-[-0.02em] hover:text-signal">
-                {settings.contactEmail} <ArrowUpRight className="h-5 w-5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
               {settings.contactPhone && (
                 <a href={`tel:${settings.contactPhone}`} className="block text-white/70 hover:text-white">{settings.contactPhone}</a>
               )}
@@ -37,10 +33,11 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
               {settings.wechat && <p className="text-white/70">WeChat {settings.wechat}</p>}
               <ul className="space-y-1 pt-2 text-sm text-white/55">
                 {[
+                  ['Projects', settings.contactEmail],
                   ['General', settings.generalEmail],
                   ['Support', settings.supportEmail],
                   ['Saim', settings.directEmail],
-                ].filter(([, a]) => a && a !== settings.contactEmail).map(([label, a]) => (
+                ].filter(([, a], i, all) => a && all.findIndex(([, b]) => b === a) === i).map(([label, a]) => (
                   <li key={a}><span className="inline-block w-16 text-white/35">{label}</span><a href={`mailto:${a}`} className="hover:text-white">{a}</a></li>
                 ))}
               </ul>
