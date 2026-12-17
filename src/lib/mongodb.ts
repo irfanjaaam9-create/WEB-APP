@@ -12,11 +12,7 @@ if (typeof window === 'undefined') {
   }
 }
 
-const MONGODB_URI = process.env.MONGODB_URI!;
-
-if (!MONGODB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable in .env.local');
-}
+const MONGODB_URI = process.env.MONGODB_URI || '';
 
 interface MongooseGlobal {
   conn: typeof mongoose | null;
@@ -35,6 +31,10 @@ if (!global.__mongoose) {
 }
 
 export async function connectDB(): Promise<typeof mongoose> {
+  if (!MONGODB_URI) {
+    throw new Error('Please define the MONGODB_URI environment variable in .env');
+  }
+
   if (cached.conn) {
     return cached.conn;
   }
@@ -43,6 +43,7 @@ export async function connectDB(): Promise<typeof mongoose> {
     const opts = {
       bufferCommands: false,
       maxPoolSize: 10,
+      serverSelectionTimeoutMS: 8000,
     };
 
     cached.promise = mongoose.connect(MONGODB_URI, opts).then((m) => {

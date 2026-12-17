@@ -1,85 +1,118 @@
-import React from 'react';
 import Link from 'next/link';
-import { MapPin, MessageSquare, ShieldCheck, Send, Phone } from 'lucide-react';
-import { getWhatsAppLink } from '@/lib/utils';
+import type { Metadata } from 'next';
+import { ArrowRight, Check, X } from 'lucide-react';
+import PageHero from '@/components/site/PageHero';
+import Reveal from '@/components/site/Reveal';
+import CtaBand from '@/components/site/CtaBand';
+import { getPublicSettings } from '@/lib/public-data';
 
-export default function AboutPage() {
-  const whatsapp = getWhatsAppLink('Hello, I would like to discuss working directly with MachineGate on China sourcing.');
+export const revalidate = 60;
 
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'MachineGate is a sourcing and export partner based in Qingdao, China, working for overseas machinery buyers.',
+};
+
+const principles = [
+  { t: 'We work for the buyer', d: 'Our job is to get you the right machine at a fair price, built to what was agreed. We tell you when a deal is not right, even if it means no order.' },
+  { t: 'We go and look', d: 'Photos from a sales team are not evidence. We visit factories, stand next to the machine during testing and report what we see.' },
+  { t: 'We put it in writing', d: 'Specifications, brands, tolerances, payment terms and our own fees are agreed in writing before money moves.' },
+  { t: 'We speak both sides', d: 'English with you, Mandarin with the engineers. Technical detail does not get lost between a sales manager and a translation app.' },
+];
+
+export default async function AboutPage() {
+  const settings = await getPublicSettings();
   return (
-    <div style={{ paddingTop: '60px', background: '#f5f5f4', minHeight: '100vh' }}>
+    <>
+      <PageHero
+        eyebrow="About MachineGate"
+        title="Your people on the ground in China."
+        intro="MachineGate is a sourcing and export partner based in Qingdao, Shandong. We help overseas companies buy industrial machinery and equipment from China with less risk and less guesswork."
+        image="/media/inspection-rollers.jpg"
+        crumbs={[{ label: 'About' }]}
+      />
 
-      {/* Page Header */}
-      <div style={{ background: '#fff', borderBottom: '1px solid #e7e5e4', padding: '48px 0 44px' }}>
-        <div className="container-xl" style={{ maxWidth: '800px' }}>
-          <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#F97316', display: 'block', marginBottom: '12px' }}>
-            On-Ground Partner in China
-          </span>
-          <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', fontWeight: 800, color: '#1c1917', letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: '16px' }}>
-            Your Independent Verification Partner in China
-          </h1>
-          <p style={{ fontSize: '16px', color: '#57534e', lineHeight: 1.7, maxWidth: '640px' }}>
-            We are based on the ground in China and work directly with international buyers, brand owners, importers, and procurement managers.
-          </p>
-          <p style={{ fontSize: '14px', color: '#78716c', lineHeight: 1.7, maxWidth: '640px', marginTop: '12px' }}>
-            Sourcing machinery from China requires clear communication, factory verification, and quality control. MachineGate bridges that gap by acting as your independent eyes and ears on the ground.
-          </p>
-        </div>
-      </div>
-
-      {/* Core Values */}
-      <div className="container-xl" style={{ padding: '56px 1.5rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '48px' }}>
-          {[
-            {
-              icon: MapPin,
-              title: 'Direct Presence in China',
-              body: 'Located within China\'s major manufacturing provinces — Guangzhou, Yiwu, Zhejiang — providing practical local access to factories.',
-            },
-            {
-              icon: MessageSquare,
-              title: 'English & Mandarin Fluency',
-              body: 'Your product specifications, engineering standards, and commercial terms translated fluently into factory technical discussions in Mandarin.',
-            },
-            {
-              icon: ShieldCheck,
-              title: 'Independent and Objective',
-              body: 'We are completely independent from the factories. Our only loyalty is to you, ensuring your equipment meets all specifications.',
-            },
-          ].map(({ icon: Icon, title, body }, i) => (
-            <div key={i} style={{ background: '#fff', border: '1px solid #e7e5e4', borderRadius: '12px', padding: '24px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
-                <Icon size={20} style={{ color: '#1d4ed8' }} />
+      <section className="bg-paper py-24 md:py-32">
+        <div className="shell grid gap-14 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/inspection-line.jpg" alt="MachineGate team with a buyer during a factory inspection" className="aspect-[4/5] w-full object-cover" />
+          </Reveal>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Reveal>
+              <div className="eyebrow text-steel">What we do</div>
+              <p className="mt-6 font-heading text-3xl font-medium leading-[1.2] tracking-[-0.02em] md:text-4xl">
+                China builds almost every machine a factory needs. Finding the manufacturer who builds it well, and making sure they deliver what they promised, is the hard part.
+              </p>
+            </Reveal>
+            <Reveal delay={120}>
+              <p className="mt-8 text-lg leading-relaxed text-steel">
+                We shortlist manufacturers, compare quotations, negotiate terms and coordinate any customisation your production needs. Then we follow production, attend the test run and supervise loading so the machine that arrives is the machine you paid for.
+              </p>
+              <p className="mt-5 text-lg leading-relaxed text-steel">
+                Our buyers range from first-time importers setting up a single line to distributors who buy every month. Some hand us the whole project. Others just want someone they trust to check a factory before they pay.
+              </p>
+            </Reveal>
+            <Reveal delay={200} className="mt-12 grid gap-px bg-line sm:grid-cols-2">
+              <div className="bg-paper p-6">
+                <div className="eyebrow text-signal-deep">We are</div>
+                <ul className="mt-4 space-y-3 text-[15px]">
+                  {['A sourcing and export company', 'Based in Qingdao, near the factories', 'Paid on terms agreed with you in writing', 'English and Mandarin speaking'].map((t) => (
+                    <li key={t} className="flex gap-3"><Check className="mt-0.5 h-4 w-4 shrink-0 text-signal-deep" />{t}</li>
+                  ))}
+                </ul>
               </div>
-              <h2 style={{ fontWeight: 700, fontSize: '15px', color: '#1c1917', marginBottom: '8px', letterSpacing: '-0.01em' }}>{title}</h2>
-              <p style={{ fontSize: '13px', color: '#78716c', lineHeight: 1.65, margin: 0 }}>{body}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <div style={{
-          background: '#1c1917', borderRadius: '12px', padding: '40px',
-          textAlign: 'center',
-        }}>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fff', letterSpacing: '-0.03em', marginBottom: '10px' }}>
-            Let's Discuss Your Sourcing Requirement
-          </h2>
-          <p style={{ fontSize: '14px', color: '#a8a29e', maxWidth: '480px', margin: '0 auto 28px', lineHeight: 1.65 }}>
-            Send your product link or machinery requirements. I'll review feasibility and get back to you with clear information.
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px' }}>
-            <Link href="/contact" className="btn btn-primary">
-              <Send size={14} />
-              Send Your Product Request
-            </Link>
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn" style={{ background: '#292524', color: '#e7e5e4', border: '1px solid #44403c' }}>
-              <Phone size={14} />
-              Chat Directly on WhatsApp
-            </a>
+              <div className="bg-paper p-6">
+                <div className="eyebrow text-steel">We are not</div>
+                <ul className="mt-4 space-y-3 text-[15px] text-steel">
+                  {['A factory or a brand', 'A marketplace listing', 'Tied to one manufacturer', 'A replacement for your own judgement'].map((t) => (
+                    <li key={t} className="flex gap-3"><X className="mt-0.5 h-4 w-4 shrink-0" />{t}</li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="bg-ink py-24 text-white md:py-32">
+        <div className="shell">
+          <Reveal>
+            <div className="eyebrow text-signal">How we work</div>
+            <h2 className="h-display mt-6 max-w-3xl text-5xl sm:text-6xl">Four principles we do not bend.</h2>
+          </Reveal>
+          <div className="mt-16 grid gap-px bg-white/10 md:grid-cols-2">
+            {principles.map((p, i) => (
+              <Reveal key={p.t} delay={(i % 2) * 100} className="bg-ink p-8 md:p-12">
+                <span className="font-heading text-6xl font-semibold tracking-[-0.05em] text-white/15">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-6 font-heading text-3xl font-semibold tracking-[-0.02em]">{p.t}</h3>
+                <p className="mt-4 max-w-md text-lg leading-relaxed text-white/65">{p.d}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-paper py-24">
+        <div className="shell grid gap-6 md:grid-cols-3">
+          {[
+            ['/media/wood-chipper-inspection.jpg', 'Wood processing'],
+            ['/media/inspection-samples.jpg', 'Roll forming'],
+            ['/media/poultry-layer-house.jpg', 'Poultry equipment'],
+          ].map(([src, cap], i) => (
+            <Reveal key={src} delay={i * 100}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt={cap} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+              <div className="eyebrow mt-4 text-steel">{cap}</div>
+            </Reveal>
+          ))}
+        </div>
+        <div className="shell mt-14">
+          <Link href="/equipment" className="btn-outline">See what we supply <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+      </section>
+
+      <CtaBand email={settings.contactEmail} />
+    </>
   );
 }

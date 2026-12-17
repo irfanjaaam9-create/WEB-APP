@@ -57,3 +57,27 @@ export async function deleteFromCloudinary(public_id: string): Promise<void> {
 }
 
 export default cloudinary;
+
+
+/** Upload a buyer's inquiry attachment (PDF, image, Office file). Stored privately-named in the "inquiries" folder. */
+export async function uploadInquiryAttachment(buffer: Buffer, filename: string): Promise<CloudinaryUploadResult> {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'inquiries',
+        resource_type: 'auto',
+        use_filename: true,
+        unique_filename: true,
+        filename_override: filename.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80),
+      },
+      (error, result) => {
+        if (error || !result) {
+          reject(error ?? new Error('Cloudinary upload failed'));
+          return;
+        }
+        resolve({ url: result.secure_url, public_id: result.public_id });
+      }
+    );
+    uploadStream.end(buffer);
+  });
+}

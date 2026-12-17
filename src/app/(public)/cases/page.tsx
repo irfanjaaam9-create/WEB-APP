@@ -1,80 +1,60 @@
-import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, MapPin } from 'lucide-react';
-import { connectDB } from '@/lib/mongodb';
-import CaseStudy from '@/models/CaseStudy';
+import type { Metadata } from 'next';
+import { ArrowUpRight } from 'lucide-react';
+import PageHero from '@/components/site/PageHero';
+import Reveal from '@/components/site/Reveal';
+import MediaCarousel from '@/components/site/MediaCarousel';
+import CtaBand from '@/components/site/CtaBand';
+import { getPublicSettings, getPublishedCases } from '@/lib/public-data';
 
 export const revalidate = 60;
+export const metadata: Metadata = { title: 'Projects', description: 'Machinery sourcing, inspection and export projects handled by MachineGate.' };
 
 export default async function CasesPage() {
-  await connectDB();
-  const cases = await CaseStudy.find({ isPublished: true }).sort({ publishedAt: -1 }).lean();
-
+  const [settings, cases] = await Promise.all([getPublicSettings(), getPublishedCases()]);
   return (
-    <div className="bg-slate-50 min-h-screen">
-      <div className="bg-white border-b border-slate-200 py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-black font-heading text-slate-900 mb-6">
-            Global Project Cases
-          </h1>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Discover how ZOY Medical Technology provides tailored oxygen solutions for hospitals, clinics, and industrial facilities around the world.
-          </p>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {cases.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {cases.map((cs: any) => (
-              <div key={cs._id} className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full">
-                <div className="relative h-60 bg-slate-100 overflow-hidden">
-                  <img 
-                    src={cs.images?.[0]?.url || 'https://via.placeholder.com/600x400?text=No+Image'} 
-                    alt={cs.title} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                    <div className="flex items-center gap-1.5 text-white/90 text-sm font-bold">
-                      <MapPin className="w-4 h-4" /> {cs.location}
+    <>
+      <PageHero eyebrow="Projects" title="Work from the factory floor." intro="Sourcing, inspection and export projects for buyers around the world." image="/media/inspection-line.jpg" crumbs={[{ label: 'Projects' }]} />
+      <section className="bg-paper py-20 md:py-28">
+        <div className="shell">
+          {cases.length > 0 ? (
+            <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+              {cases.map((c: any, i: number) => (
+                <Reveal key={c._id} delay={(i % 3) * 90}>
+                  <Link href={`/cases/${c.slug}`} className="group block">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-ink">
+                      {c.images?.[0]?.url && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={c.images[0].url} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                      )}
+                      <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center bg-signal opacity-0 transition group-hover:opacity-100"><ArrowUpRight className="h-5 w-5" /></span>
                     </div>
-                  </div>
-                </div>
-
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-heading font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                    <Link href={`/cases/${cs.slug}`} className="focus:outline-none">
-                      <span className="absolute inset-0" aria-hidden="true" />
-                      {cs.title}
-                    </Link>
-                  </h3>
-                  
-                  <p className="text-slate-600 text-sm mb-6 line-clamp-3 flex-grow">
-                    {cs.excerpt || 'Read the full project case study to learn more about the solution implemented and results achieved.'}
-                  </p>
-
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between relative z-10">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                      {cs.clientName}
-                    </span>
-                    <Link 
-                      href={`/cases/${cs.slug}`}
-                      className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-primary/80 transition-colors"
-                    >
-                      Read Case <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-32 bg-white rounded-3xl border border-slate-200 shadow-sm">
-            <h3 className="text-xl font-bold text-slate-900 mb-2 font-heading">No Project Cases Yet</h3>
-            <p className="text-slate-500">Check back later for updates on our latest global projects.</p>
-          </div>
-        )}
-      </div>
-    </div>
+                    <div className="eyebrow mt-5 text-steel">{[c.location, c.productCategory].filter(Boolean).join(' · ')}</div>
+                    <h2 className="mt-2 font-heading text-2xl font-semibold leading-tight tracking-[-0.02em] group-hover:text-signal-deep">{c.title}</h2>
+                    {c.excerpt && <p className="mt-3 leading-relaxed text-steel">{c.excerpt}</p>}
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          ) : (
+            <div>
+              <Reveal className="mb-10 max-w-2xl">
+                <h2 className="h-display text-4xl">Recent factory visits</h2>
+                <p className="mt-4 text-lg text-steel">Written case studies are on the way. In the meantime, here is what our inspections look like.</p>
+              </Reveal>
+              <MediaCarousel
+                items={[
+                  { type: 'video', src: '/media/roll-forming-floor.mp4', poster: '/media/roll-forming-floor-poster.jpg', caption: 'Roll forming plant visit with an overseas buyer' },
+                  { type: 'image', src: '/media/wood-chipper-inspection.jpg', caption: 'Wood chipper inspection' },
+                  { type: 'video', src: '/media/pellet-mill-inspection.mp4', poster: '/media/pellet-mill-inspection-poster.jpg', caption: 'Pellet mill inspection' },
+                  { type: 'image', src: '/media/inspection-samples.jpg', caption: 'Profile samples checked against the drawing' },
+                ]}
+              />
+            </div>
+          )}
+        </div>
+      </section>
+      <CtaBand email={settings.contactEmail} />
+    </>
   );
 }

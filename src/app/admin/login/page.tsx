@@ -22,7 +22,7 @@ export default function AdminLoginPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 bg-primary/20 text-primary rounded-2xl mb-4 border border-primary/30 shadow-inner">
             <ShieldCheck className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold font-heading tracking-tight text-white">ZOY Medical Tech</h1>
+          <h1 className="text-2xl font-bold font-heading tracking-tight text-white">MachineGate</h1>
           <p className="text-slate-400 text-sm mt-1">Admin Management Portal</p>
         </div>
 

@@ -16,8 +16,17 @@ if (!match) {
 }
 
 const uri = match[1].trim().replace(/^['"]|['"]$/g, '');
-const email = 'admin@zoy-tech.com';
-const password = 'AdminZoy2024!';
+const envValue = (key) => {
+  const m = envText.match(new RegExp(`^\s*${key}=(.*)$`, 'm'));
+  return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : '';
+};
+const email = process.env.ADMIN_EMAIL || envValue('ADMIN_EMAIL');
+const password = process.env.ADMIN_PASSWORD || envValue('ADMIN_PASSWORD');
+
+if (!email || !password || password.length < 12) {
+  console.error('Set ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters) in .env or the environment.');
+  process.exit(1);
+}
 
 async function main() {
   await mongoose.connect(uri, {

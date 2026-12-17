@@ -93,6 +93,40 @@ export default function InquiriesClient({ inquiries }: InquiriesClientProps) {
                 <button onClick={() => handleDelete(inq._id)} className="p-2 text-slate-400 hover:text-red-500" title="Delete inquiry"><Trash2 className="w-4 h-4" /></button>
               </div>
 
+              {(() => {
+                const details: [string, string][] = [
+                  ['Country', inq.country],
+                  ['Product line', inq.machineryType],
+                  ['Budget', inq.budget],
+                  ['Project stage', inq.projectStage],
+                  ['Delivery date', inq.shipmentDate],
+                  ['Service needed', inq.requiredService],
+                  ['Supplier', inq.supplierName],
+                  ['Deposit paid', inq.depositPaid],
+                  ['Balance pending', inq.balancePending],
+                ].filter(([, v]) => v) as [string, string][];
+                return details.length > 0 || inq.attachmentName ? (
+                  <div className="mb-6 grid grid-cols-2 gap-x-6 gap-y-3 md:grid-cols-3">
+                    {details.map(([k, v]) => (
+                      <div key={k}>
+                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{k}</div>
+                        <div className="text-sm font-medium text-slate-800">{v}</div>
+                      </div>
+                    ))}
+                    {inq.attachmentName && (
+                      <div>
+                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Attachment</div>
+                        {inq.attachmentUrl ? (
+                          <a href={inq.attachmentUrl} target="_blank" rel="noreferrer" className="text-sm font-medium text-amber-700 underline">{inq.attachmentName}</a>
+                        ) : (
+                          <div className="text-sm font-medium text-slate-800">{inq.attachmentName}</div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                ) : null;
+              })()}
+
               <div>
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">Message Content</div>
                 <p className="text-slate-700 whitespace-pre-wrap leading-relaxed bg-slate-50 p-6 rounded-2xl border border-slate-100">

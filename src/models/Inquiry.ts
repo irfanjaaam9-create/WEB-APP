@@ -6,6 +6,18 @@ export interface IInquiry extends Document {
   phone?: string;
   company?: string;
   productRef?: string;
+  country?: string;
+  machineryType?: string;
+  requiredService?: string;
+  projectStage?: string;
+  supplierName?: string;
+  depositPaid?: string;
+  balancePending?: string;
+  shipmentDate?: string;
+  budget?: string;
+  attachmentUrl?: string;
+  attachmentName?: string;
+  source?: string;
   message: string;
   status: 'new' | 'contacted' | 'resolved';
   notes: {
@@ -31,7 +43,19 @@ const InquirySchema = new Schema<IInquiry>(
     phone: { type: String, trim: true, default: '' },
     company: { type: String, trim: true, default: '' },
     productRef: { type: String, trim: true, default: '' }, // product slug or title
-    message: { type: String, required: [true, 'Message is required'], maxlength: 2000 },
+    country: { type: String, trim: true, default: '' },
+    machineryType: { type: String, trim: true, default: '' },
+    requiredService: { type: String, trim: true, default: '' },
+    projectStage: { type: String, trim: true, default: '' },
+    supplierName: { type: String, trim: true, default: '' },
+    depositPaid: { type: String, trim: true, default: '' },
+    balancePending: { type: String, trim: true, default: '' },
+    shipmentDate: { type: String, trim: true, default: '' },
+    budget: { type: String, trim: true, default: '' },
+    attachmentUrl: { type: String, trim: true, default: '' },
+    attachmentName: { type: String, trim: true, default: '' },
+    source: { type: String, trim: true, default: '' },
+    message: { type: String, required: [true, 'Message is required'], maxlength: 5000 },
     status: {
       type: String,
       enum: ['new', 'contacted', 'resolved'],
