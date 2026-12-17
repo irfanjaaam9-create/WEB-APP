@@ -22,7 +22,7 @@ export function siteSchema(settings: PublicSettings) {
     '@id': `${SITE_URL}/#organization`,
     name: settings.companyName || SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl('/apple-icon.png'),
+    logo: absoluteUrl('/logo.png'),
     description:
       'China-based machinery sourcing and export partner in Qingdao. Supplier selection, negotiation, factory verification, inspection and shipping for overseas buyers.',
     address: {
