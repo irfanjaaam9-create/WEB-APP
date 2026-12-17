@@ -33,7 +33,7 @@ export default function FloatingContact({ whatsapp, email }: { whatsapp: string;
       </div>
       <button
         onClick={() => setOpen(!open)}
-        className="flex h-14 items-center gap-3 bg-ink px-5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(15,20,24,0.35)] transition hover:bg-ink-2"
+        className="flex h-14 items-center gap-3 bg-ink px-5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(14,42,69,0.35)] transition hover:bg-ink-2"
         aria-expanded={open}
       >
         {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5 text-signal" />}

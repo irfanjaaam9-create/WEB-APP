@@ -49,7 +49,7 @@ export default function InquiryForm({ categories, services, defaults = {} }: Pro
   }
 
   return (
-    <form onSubmit={onSubmit} className="bg-white p-7 shadow-[0_30px_80px_-40px_rgba(15,20,24,0.35)] md:p-12" encType="multipart/form-data">
+    <form onSubmit={onSubmit} className="bg-white p-7 shadow-[0_30px_80px_-40px_rgba(14,42,69,0.35)] md:p-12" encType="multipart/form-data">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <input type="hidden" name="source" value="contact-page" />
       {defaults.productRef && <input type="hidden" name="productRef" value={defaults.productRef} />}

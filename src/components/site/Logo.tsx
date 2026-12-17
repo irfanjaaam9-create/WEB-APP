@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-const NAVY = '#0E2A47';
-const AMBER = '#F2A516';
+const NAVY = '#133B5C';
+const AMBER = '#F05A1A';
 
 /**
  * MachineGate mark: a gate built from shipping containers, with the export route
@@ -9,7 +9,7 @@ const AMBER = '#F2A516';
  */
 export function LogoMark({ tone = 'navy', className = '' }: { tone?: 'navy' | 'white'; className?: string }) {
   const c = tone === 'white' ? '#ffffff' : NAVY;
-  const rib = tone === 'white' ? '#0f1418' : '#ffffff';
+  const rib = tone === 'white' ? '#0e2a45' : '#ffffff';
   const ribs = [11, 18, 25, 32, 39, 46, 53];
   const pillar = (x: number) => (
     <g key={x}>
@@ -37,7 +37,7 @@ export default function Logo({ light = false }: { light?: boolean }) {
       <LogoMark tone={light ? 'white' : 'navy'} className="h-10 w-10 shrink-0" />
       <span className="flex flex-col leading-none">
         <span className="font-heading text-[21px] font-bold tracking-[-0.035em]" style={{ fontStretch: '92%' }}>
-          <span className={light ? 'text-white' : 'text-[#0E2A47]'}>Machine</span>
+          <span className={light ? 'text-white' : 'text-[#133B5C]'}>Machine</span>
           <span className="text-signal">Gate</span>
         </span>
         <span className={`mt-1 font-mono text-[8.5px] uppercase tracking-[0.2em] ${light ? 'text-white/60' : 'text-steel'}`}>

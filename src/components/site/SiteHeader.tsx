@@ -52,7 +52,7 @@ export default function SiteHeader({ categories, services, email, whatsapp, what
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? 'bg-paper/95 shadow-[0_1px_0_rgba(15,20,24,0.08)] backdrop-blur-md' : 'bg-transparent'}`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? 'bg-paper/95 shadow-[0_1px_0_rgba(14,42,69,0.08)] backdrop-blur-md' : 'bg-transparent'}`}
       onMouseLeave={() => setOpen(null)}
     >
       <div className={`hidden border-b md:block ${solid ? 'border-ink/10' : 'border-white/10'}`}>
