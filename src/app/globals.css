@@ -80,6 +80,29 @@ body {
   color: transparent;
 }
 
+/* MachineGate logo motion. The three strokes of the MG cube fly in along the cube's own
+   axes and lock together once on page load; on hover they part slightly and settle back. */
+.mg-piece {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.group:hover .mg-p1 { transform: translate(-3px, 1.7px); }
+.group:hover .mg-p2 { transform: translate(0, -3.4px); }
+.group:hover .mg-p3 { transform: translate(3px, 1.7px); }
+.mg-animate .mg-piece {
+  animation: 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.mg-animate .mg-p1 { animation-name: mg-in-1; animation-delay: 0.15s; }
+.mg-animate .mg-p2 { animation-name: mg-in-2; animation-delay: 0.3s; }
+.mg-animate .mg-p3 { animation-name: mg-in-3; animation-delay: 0.45s; }
+@keyframes mg-in-1 { from { transform: translate(-26px, 15px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mg-in-2 { from { transform: translate(0, -30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mg-in-3 { from { transform: translate(26px, 15px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .mg-animate .mg-piece { animation: none; }
+  .mg-piece { transition: none; }
+  .group:hover .mg-piece { transform: none; }
+}
+
 /* Homepage hero: a light wash behind the headline so the first screen reads bright.
    On phones the photo is a band above the text, so the wash only fades its lower edge. */
 .hero-wash {

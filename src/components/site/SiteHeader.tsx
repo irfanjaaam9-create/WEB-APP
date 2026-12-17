@@ -73,7 +73,7 @@ export default function SiteHeader({ categories, services, email, whatsapp, what
       </div>
 
       <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <Logo light={!solid} />
+        <Logo light={!solid} animate />
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
           <button className={linkBase} onMouseEnter={() => setOpen('products')} onClick={() => setOpen(open === 'products' ? null : 'products')} aria-expanded={open === 'products'}>
