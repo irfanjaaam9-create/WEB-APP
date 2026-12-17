@@ -38,7 +38,7 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
                   ['Support', settings.supportEmail],
                   ['Personal', settings.directEmail],
                 ].filter(([, a], i, all) => a && all.findIndex(([, b]) => b === a) === i).map(([label, a]) => (
-                  <li key={a}><span className="inline-block w-16 text-white/35">{label}</span><a href={`mailto:${a}`} className="hover:text-white">{a}</a></li>
+                  <li key={a}><span className="inline-block w-20 text-white/35">{label}</span><a href={`mailto:${a}`} className="hover:text-white">{a}</a></li>
                 ))}
               </ul>
             </div>
