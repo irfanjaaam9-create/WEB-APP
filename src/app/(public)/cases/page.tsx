@@ -6,9 +6,10 @@ import Reveal from '@/components/site/Reveal';
 import MediaCarousel from '@/components/site/MediaCarousel';
 import CtaBand from '@/components/site/CtaBand';
 import { getPublicSettings, getPublishedCases } from '@/lib/public-data';
+import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 60;
-export const metadata: Metadata = { title: 'Projects', description: 'Machinery sourcing, inspection and export projects handled by MachineGate.' };
+export const metadata: Metadata = pageMeta({ title: 'Machinery Sourcing & Inspection Projects', description: 'Machinery sourcing, factory inspection and export projects handled by MachineGate for overseas buyers.', path: '/cases' });
 
 export default async function CasesPage() {
   const [settings, cases] = await Promise.all([getPublicSettings(), getPublishedCases()]);

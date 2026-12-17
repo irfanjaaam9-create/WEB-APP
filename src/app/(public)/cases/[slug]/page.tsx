@@ -2,6 +2,22 @@ import { notFound } from 'next/navigation';
 import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import { getCaseBySlug, getPublicSettings } from '@/lib/public-data';
+import type { Metadata } from 'next';
+import JsonLd from '@/components/seo/JsonLd';
+import { SITE_URL, absoluteUrl, breadcrumbSchema, pageMeta, snippet } from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const cs = await getCaseBySlug(slug);
+  if (!cs) return { robots: { index: false } };
+  return pageMeta({
+    title: cs.title,
+    description: snippet(cs.excerpt || cs.content),
+    path: `/cases/${cs.slug}`,
+    image: cs.images?.[0]?.url,
+    type: 'article',
+  });
+}
 
 export const revalidate = 60;
 
@@ -11,8 +27,31 @@ export default async function CaseStudyDetailPage({ params }: { params: Promise<
   if (!cs) notFound();
   const settings = await getPublicSettings();
 
+  const caseUrl = absoluteUrl(`/cases/${cs.slug}`);
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Projects', path: '/cases' },
+            { name: cs.title, path: `/cases/${cs.slug}` },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: cs.title,
+            description: snippet(cs.excerpt || cs.content),
+            url: caseUrl,
+            mainEntityOfPage: caseUrl,
+            ...(cs.images?.[0]?.url ? { image: [absoluteUrl(cs.images[0].url)] } : {}),
+            ...(cs.publishedAt ? { datePublished: new Date(cs.publishedAt).toISOString() } : {}),
+            ...(cs.updatedAt ? { dateModified: new Date(cs.updatedAt).toISOString() } : {}),
+            author: { '@id': `${SITE_URL}/#organization` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+          },
+        ]}
+      />
       <PageHero eyebrow={[cs.location, cs.productCategory].filter(Boolean).join(' · ') || 'Project'} title={cs.title} intro={cs.excerpt} image={cs.images?.[0]?.url} crumbs={[{ label: 'Projects', href: '/cases' }, { label: cs.title }]} />
       <section className="bg-paper py-20">
         <div className="shell grid gap-14 lg:grid-cols-12">

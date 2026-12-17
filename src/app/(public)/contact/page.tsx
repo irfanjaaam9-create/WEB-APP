@@ -4,11 +4,13 @@ import PageHero from '@/components/site/PageHero';
 import InquiryForm from '@/components/site/InquiryForm';
 import { getPublicSettings, mergeCategories, whatsappHref } from '@/lib/public-data';
 import { services } from '@/lib/catalog';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Contact',
+export const metadata: Metadata = pageMeta({
+  title: 'Contact: Request a Machinery Quotation',
   description: 'Send your machinery requirements to MachineGate in Qingdao. We reply within one business day.',
-};
+  path: '/contact',
+});
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;

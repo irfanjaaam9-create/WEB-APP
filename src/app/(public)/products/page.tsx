@@ -4,9 +4,10 @@ import { redirect } from 'next/navigation';
 import PageHero from '@/components/site/PageHero';
 import Reveal from '@/components/site/Reveal';
 import { getPublishedProducts } from '@/lib/public-data';
+import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 60;
-export const metadata: Metadata = { title: 'Models' };
+export const metadata: Metadata = pageMeta({ title: 'Machine Models', description: 'Specific machines and configurations MachineGate has supplied or can supply from China on request.', path: '/products' });
 
 export default async function ProductsPage() {
   const products = await getPublishedProducts({}, 120);

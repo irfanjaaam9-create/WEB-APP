@@ -8,6 +8,8 @@ import MediaCarousel from '@/components/site/MediaCarousel';
 import CtaBand from '@/components/site/CtaBand';
 import { categorySlugsFor, getPublicSettings, getPublishedProducts, mergeCategories } from '@/lib/public-data';
 import { machineryCategories } from '@/lib/catalog';
+import { categorySeo, pageMeta, snippet, breadcrumbSchema, absoluteUrl, SITE_URL } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 
 export const revalidate = 60;
 
@@ -18,7 +20,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const c = machineryCategories.find((x) => x.slug === slug);
-  return c ? { title: c.name, description: c.overview.slice(0, 160) } : {};
+  if (c) {
+    const seo = categorySeo[slug];
+    return pageMeta({
+      title: seo?.title || `${c.name} from China`,
+      description: seo?.description || snippet(c.overview),
+      path: `/equipment/${slug}`,
+      image: c.image,
+      imageAlt: c.imageAlt,
+    });
+  }
+  // Categories added in the admin
+  const settings = await getPublicSettings();
+  const a = mergeCategories(settings).find((x) => x.slug === slug);
+  return a ? pageMeta({ title: `${a.name} from China`, description: snippet(a.overview || a.short), path: `/equipment/${slug}`, image: a.image }) : {};
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -35,8 +50,30 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const heroVideo = category.media?.find((m) => m.type === 'video');
   const isProductShot = category.image?.includes('/hem-');
 
+  const pageUrl = absoluteUrl(`/equipment/${category.slug}`);
+  const schema = [
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/equipment' },
+      { name: category.name, path: `/equipment/${category.slug}` },
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: `${category.name} sourcing from China`,
+      serviceType: 'Machinery sourcing, factory inspection and export',
+      description: snippet(category.overview, 300),
+      url: pageUrl,
+      provider: { '@id': `${SITE_URL}/#organization` },
+      ...(category.image ? { image: absoluteUrl(category.image) } : {}),
+      ...(category.buyers.length ? { audience: category.buyers.map((b) => ({ '@type': 'BusinessAudience', name: b })) } : {}),
+    },
+  ];
+
   return (
     <>
+      <JsonLd data={schema} />
       <PageHero
         eyebrow={category.eyebrow || 'Products'}
         title={category.name}

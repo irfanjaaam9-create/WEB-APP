@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
     // Contact form accepts one attachment up to 8 MB (drawings, quotations, photos)
     serverActions: { bodySizeLimit: '9mb' },
   },
+  async headers() {
+    return [
+      {
+        // Photos and videos are re-used on every page; let browsers and the CDN keep them for a week.
+        source: '/media/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: '/machinery', destination: '/equipment', permanent: true },

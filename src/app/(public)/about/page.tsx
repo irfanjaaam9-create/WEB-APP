@@ -5,13 +5,15 @@ import PageHero from '@/components/site/PageHero';
 import Reveal from '@/components/site/Reveal';
 import CtaBand from '@/components/site/CtaBand';
 import { getPublicSettings } from '@/lib/public-data';
+import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'About',
+export const metadata: Metadata = pageMeta({
+  title: 'About Us: Machinery Sourcing Partner in Qingdao, China',
   description: 'MachineGate is a sourcing and export partner based in Qingdao, China, working for overseas machinery buyers.',
-};
+  path: '/about',
+});
 
 const principles = [
   { t: 'We work for the buyer', d: 'Our job is to get you the right machine at a fair price, built to what was agreed. We tell you when a deal is not right, even if it means no order.' },

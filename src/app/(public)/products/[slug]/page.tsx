@@ -5,6 +5,22 @@ import PageHero from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import { getProductBySlug, getPublicSettings, specsToEntries } from '@/lib/public-data';
 import { getCategory } from '@/lib/catalog';
+import type { Metadata } from 'next';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbSchema, pageMeta, snippet } from '@/lib/seo';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) return { robots: { index: false } };
+  const category = getCategory(product.category);
+  return pageMeta({
+    title: product.title,
+    description: snippet(product.shortDesc || product.description || `${product.title}${category ? `, ${category.name.toLowerCase()}` : ''} sourced and inspected in China by MachineGate.`),
+    path: `/products/${product.slug}`,
+    image: product.images?.[0]?.url,
+  });
+}
 
 export const revalidate = 60;
 
@@ -18,6 +34,14 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Products', path: '/equipment' },
+          ...(category ? [{ name: category.name, path: `/equipment/${category.slug}` }] : []),
+          { name: product.title, path: `/products/${product.slug}` },
+        ])}
+      />
       <PageHero
         eyebrow={category?.name || product.category}
         title={product.title}

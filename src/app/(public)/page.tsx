@@ -9,6 +9,18 @@ import SectionHead from '@/components/site/SectionHead';
 import CtaBand from '@/components/site/CtaBand';
 import { getPublicSettings, getPublishedCases, mergeCategories } from '@/lib/public-data';
 import { getCategory, services } from '@/lib/catalog';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  ...pageMeta({
+    title: 'China Machinery Sourcing & Export Partner',
+    description:
+      'Buy industrial machinery from China with a partner on the ground in Qingdao. We find the right manufacturer, negotiate, inspect your machine in person and ship it worldwide.',
+    path: '/',
+  }),
+  title: { absolute: 'MachineGate | China Machinery Sourcing & Export Partner' },
+};
 
 export const revalidate = 60;
 

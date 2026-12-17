@@ -1,31 +1,45 @@
 import type { Metadata } from 'next';
 import { Inter, Archivo, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import { SITE_URL } from '@/lib/seo';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const archivo = Archivo({ subsets: ['latin'], variable: '--font-heading', display: 'swap', axes: ['wdth'] });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['400', '500'] });
 
-// Link previews (WhatsApp, LinkedIn, email) need the public address. A localhost value left in
-// the hosting settings would break them, so it falls back to the live domain.
-const envSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const siteUrl = envSiteUrl && !/localhost|127\.0\.0\.1/.test(envSiteUrl) ? envSiteUrl : 'https://www.machinegatechina.com';
+// Search engines and link previews (WhatsApp, LinkedIn, email) need the public address.
+// SITE_URL falls back to the live www domain when the hosting value is localhost.
+const ogDescription =
+  'Wood pallet machines, roll forming lines, hematology analyzers, pellet plants, poultry equipment and more, sourced, inspected and shipped from China.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'MachineGate | Machinery Sourcing & Export Partner in China',
+    default: 'MachineGate | China Machinery Sourcing & Export Partner',
     template: '%s | MachineGate',
   },
   description:
     'MachineGate is a Qingdao-based sourcing and export partner. We find the right Chinese manufacturer, negotiate, inspect every machine on the factory floor and ship it to buyers worldwide.',
+  applicationName: 'MachineGate',
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   openGraph: {
     type: 'website',
     siteName: 'MachineGate',
-    title: 'MachineGate | Machinery Sourcing & Export Partner in China',
-    description:
-      'Wood pallet machines, roll forming lines, hematology analyzers, pellet plants, poultry equipment and more, sourced, inspected and shipped from China.',
-    images: [{ url: '/media/inspection-line.jpg', width: 2200, height: 1650 }],
+    locale: 'en_US',
+    title: 'MachineGate | China Machinery Sourcing & Export Partner',
+    description: ogDescription,
+    images: [{ url: '/media/inspection-line.jpg', width: 1920, height: 1440, alt: 'Overseas buyer inspecting a roll forming line in China' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MachineGate | China Machinery Sourcing & Export Partner',
+    description: ogDescription,
+    images: ['/media/inspection-line.jpg'],
+  },
+  // Paste the codes from Google Search Console / Bing Webmaster Tools into these Vercel env vars.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
   },
 };
 

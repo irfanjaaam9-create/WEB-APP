@@ -1,6 +1,10 @@
 import React from 'react';
 import { getPolicyPageBySlug } from '@/lib/policy-pages';
 import PolicyView from '@/components/site/PolicyView';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
+
+export const metadata: Metadata = pageMeta({ title: 'Privacy Policy', description: 'How MachineGate collects, uses and protects the information you send with a sourcing request.', path: '/privacy-policy' });
 
 export const revalidate = 300;
 

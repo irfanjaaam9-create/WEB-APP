@@ -1,6 +1,10 @@
 import React from 'react';
 import { getPolicyPageBySlug } from '@/lib/policy-pages';
 import PolicyView from '@/components/site/PolicyView';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
+
+export const metadata: Metadata = pageMeta({ title: 'Terms & Conditions', description: 'Terms for MachineGate machinery sourcing, inspection and export coordination services.', path: '/terms' });
 
 export const revalidate = 300;
 

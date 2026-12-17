@@ -5,13 +5,15 @@ import PageHero from '@/components/site/PageHero';
 import Reveal from '@/components/site/Reveal';
 import CtaBand from '@/components/site/CtaBand';
 import { getPublicSettings, mergeCategories } from '@/lib/public-data';
+import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Products',
+export const metadata: Metadata = pageMeta({
+  title: 'Industrial Machinery from China: Product Lines',
   description: 'Wood pallet machines, roll forming lines, hematology analyzers, pellet plants, poultry equipment, fiber lasers and more, sourced and inspected in China.',
-};
+  path: '/equipment',
+});
 
 export default async function EquipmentIndex() {
   const settings = await getPublicSettings();
