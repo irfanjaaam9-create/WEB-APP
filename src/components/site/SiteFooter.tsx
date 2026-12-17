@@ -20,7 +20,7 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
       <div className="shell pt-24">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Logo light logoUrl={settings.logoUrl} />
+            <Logo light />
             <p className="mt-8 max-w-md text-lg leading-relaxed text-white/65">
               A China-based sourcing and export partner. We find the right manufacturer, negotiate on your behalf, check every machine on the factory floor and ship it to you.
             </p>

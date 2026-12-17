@@ -13,13 +13,12 @@ type Props = {
   categories: NavCategory[];
   services: NavService[];
   email: string;
-  logoUrl?: string;
 };
 
 // Pages whose first section is light: the header starts solid there.
 const SOLID_PATHS = ['/terms', '/privacy-policy'];
 
-export default function SiteHeader({ categories, services, email, logoUrl }: Props) {
+export default function SiteHeader({ categories, services, email }: Props) {
   const pathname = usePathname() || '/';
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<null | 'products' | 'services'>(null);
@@ -67,7 +66,7 @@ export default function SiteHeader({ categories, services, email, logoUrl }: Pro
       </div>
 
       <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <Logo light={!solid} logoUrl={logoUrl} />
+        <Logo light={!solid} />
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
           <button className={linkBase} onMouseEnter={() => setOpen('products')} onClick={() => setOpen(open === 'products' ? null : 'products')} aria-expanded={open === 'products'}>
