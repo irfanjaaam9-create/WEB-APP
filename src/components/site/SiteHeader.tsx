@@ -88,7 +88,7 @@ export default function SiteHeader({ categories, services, email, whatsapp, what
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className={`hidden sm:inline-flex ${solid ? 'btn-primary' : 'btn-secondary'} py-3`}>
+          <Link href="/contact" className={`hidden sm:inline-flex ${solid ? 'btn-primary' : 'btn-light'} py-3`}>
             Request a quote <ArrowRight className="h-4 w-4" />
           </Link>
           <button

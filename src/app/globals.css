@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0e2a45;
-  --color-secondary: #f05a1a;
-  --color-ink: #0e2a45;
-  --color-ink-2: #163a5c;
-  --color-paper: #f4f6f9;
-  --color-paper-2: #e8edf3;
-  --color-steel: #586b7d;
-  --color-line: #d3dce6;
-  --color-signal: #f05a1a;
-  --color-signal-deep: #c2410c;
+  --color-primary: #111111;
+  --color-secondary: #111111;
+  --color-ink: #111111;
+  --color-ink-2: #2c2c2e;
+  --color-paper: #f5f5f7;
+  --color-paper-2: #e8e8ed;
+  --color-steel: #6e6e73;
+  --color-line: #d2d2d7;
+  --color-signal: #111111;
+  --color-signal-deep: #111111;
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
@@ -35,8 +35,8 @@
 }
 
 :root {
-  --brand-ink: #0e2a45;
-  --brand-accent: #f05a1a;
+  --brand-ink: #111111;
+  --brand-accent: #111111;
 }
 
 html {
@@ -80,6 +80,19 @@ body {
   color: transparent;
 }
 
+/* Black and white theme. Accent tokens are black, so anything that used the accent on a
+   black section is flipped to white there. */
+.bg-signal.text-ink { color: #ffffff; }
+:where([class~="bg-ink"], [class~="bg-ink-2"], footer) :is(.text-signal, .text-signal-deep) { color: #ffffff; }
+:where([class~="bg-ink"], [class~="bg-ink-2"], footer) [class*="ring-signal"] { --tw-ring-color: #ffffff; }
+:where([class~="bg-ink"], [class~="bg-ink-2"], footer) :is(.bg-signal, [class*="bg-signal/"]) { background-color: #ffffff; }
+:where([class~="bg-ink"], [class~="bg-ink-2"], footer) :is(.border-signal, [class*="border-signal/"]) { border-color: rgb(255 255 255 / 0.6); }
+:where([class~="bg-ink"], [class~="bg-ink-2"], footer) .btn-secondary { background-color: #ffffff; color: #111111; }
+:where([class~="bg-ink"], [class~="bg-ink-2"], footer) .btn-secondary:hover { background-color: #e8e8ed; }
+:where([class~="bg-ink"], [class~="bg-ink-2"], footer) .bg-signal.text-ink { color: #111111; }
+[class~="bg-ink"]:is(.text-signal, .text-signal-deep) { color: #ffffff; }
+details[open] .group-open\:bg-signal { color: #ffffff; }
+
 /* MachineGate logo motion. The three strokes of the MG cube fly in along the cube's own
    axes and lock together once on page load; on hover they part slightly and settle back. */
 .mg-piece {
@@ -106,11 +119,11 @@ body {
 /* Homepage hero: a light wash behind the headline so the first screen reads bright.
    On phones the photo is a band above the text, so the wash only fades its lower edge. */
 .hero-wash {
-  background-image: linear-gradient(0deg, rgb(244 246 249) 0%, rgb(244 246 249 / 0.85) 16%, rgb(244 246 249 / 0) 50%);
+  background-image: linear-gradient(0deg, rgb(245 245 247) 0%, rgb(245 245 247 / 0.85) 16%, rgb(245 245 247 / 0) 50%);
 }
 @media (min-width: 768px) {
   .hero-wash {
-    background-image: linear-gradient(90deg, rgb(244 246 249 / 0.95) 0%, rgb(244 246 249 / 0.86) 36%, rgb(244 246 249 / 0.35) 58%, rgb(244 246 249 / 0) 75%);
+    background-image: linear-gradient(90deg, rgb(245 245 247 / 0.95) 0%, rgb(245 245 247 / 0.86) 36%, rgb(245 245 247 / 0.35) 58%, rgb(245 245 247 / 0) 75%);
   }
 }
 
@@ -133,13 +146,16 @@ body {
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-3 bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-signal hover:text-ink;
+    @apply inline-flex items-center justify-center gap-3 bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-ink-2;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-3 bg-signal px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-white;
+    @apply inline-flex items-center justify-center gap-3 bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-ink-2;
   }
   .btn-outline {
     @apply inline-flex items-center justify-center gap-3 border border-current px-6 py-3.5 text-sm font-semibold transition-colors duration-300 hover:bg-ink hover:text-white hover:border-ink;
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-3 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-paper-2;
   }
   .btn-ghost-light {
     @apply inline-flex items-center justify-center gap-3 border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink;
