@@ -44,7 +44,7 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
 
   return (
     <section
-      className="grain relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-ink text-white"
+      className="grain relative w-full overflow-hidden bg-paper text-ink md:h-[100svh] md:min-h-[640px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -56,6 +56,8 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
       }}
       aria-roledescription="carousel"
     >
+      {/* Photo area: a band at the top on phones, full bleed from tablets up */}
+      <div className="relative h-[46svh] min-h-[300px] overflow-hidden md:absolute md:inset-0 md:h-auto md:min-h-0">
       {slides.map((s, i) => (
         <div
           key={s.label}
@@ -86,34 +88,35 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
         </div>
       ))}
 
-      {/* Readability gradients */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/10" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+      {/* Light wash behind the text: the photo keeps its own colours on the right */}
+      <div className="hero-wash pointer-events-none absolute inset-0" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-1/4 bg-gradient-to-t from-paper/50 to-transparent md:block" />
+      </div>
 
-      <div className="shell relative flex h-full flex-col justify-end pb-36 pt-32 md:pb-44">
+      <div className="shell relative -mt-16 flex flex-col justify-end pb-28 md:mt-0 md:h-full md:pb-44 md:pt-32">
         <div className="max-w-4xl">
-          <div key={`label-${index}`} className="eyebrow mb-6 flex items-center gap-3 text-signal animate-[fadeUp_0.8s_ease-out_both]">
+          <div key={`label-${index}`} className="eyebrow mb-6 flex items-center gap-3 text-signal-deep animate-[fadeUp_0.8s_ease-out_both]">
             <span className="tabular-nums">{String(index + 1).padStart(2, '0')}</span>
             <span className="h-px w-10 bg-signal/60" />
             <span>{slide.label}</span>
           </div>
           <h1
             key={`title-${index}`}
-            className="h-display text-[2.75rem] sm:text-6xl lg:text-[5.5rem] animate-[fadeUp_0.9s_0.05s_ease-out_both]"
+            className="h-display text-[2.75rem] text-ink sm:text-6xl lg:text-[5.5rem] animate-[fadeUp_0.9s_0.05s_ease-out_both]"
           >
             {slide.title}
           </h1>
           {slide.subtitle && (
-            <p key={`sub-${index}`} className="mt-7 max-w-2xl text-lg leading-relaxed text-white/75 md:text-xl animate-[fadeUp_0.9s_0.15s_ease-out_both]">
+            <p key={`sub-${index}`} className="mt-5 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg md:mt-7 md:text-xl animate-[fadeUp_0.9s_0.15s_ease-out_both]">
               {slide.subtitle}
             </p>
           )}
-          <div key={`cta-${index}`} className="mt-10 flex flex-wrap gap-4 animate-[fadeUp_0.9s_0.25s_ease-out_both]">
+          <div key={`cta-${index}`} className="mt-8 flex flex-wrap gap-3 md:mt-10 md:gap-4 animate-[fadeUp_0.9s_0.25s_ease-out_both]">
             <Link href={primaryCta.href} className="btn-secondary">
               {primaryCta.label} <ArrowRight className="h-4 w-4" />
             </Link>
             {slide.href && (
-              <Link href={slide.href} className="btn-ghost-light">
+              <Link href={slide.href} className="btn-outline border-ink/40 bg-white/60 text-ink backdrop-blur-sm">
                 {slide.cta || 'Learn more'}
               </Link>
             )}
@@ -122,17 +125,17 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
       </div>
 
       {/* Slide index / progress */}
-      <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-ink/40 backdrop-blur-sm">
+      <div className="absolute inset-x-0 bottom-0 border-t border-ink/10 bg-white/95 backdrop-blur-sm">
         <div className="shell flex items-stretch">
           <div className="hidden flex-1 grid-cols-4 md:grid" style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}>
             {slides.map((s, i) => (
               <button
                 key={s.label}
                 onClick={() => go(i)}
-                className={`group relative py-5 pr-6 text-left transition-colors ${i === index ? 'text-white' : 'text-white/45 hover:text-white/80'}`}
+                className={`group relative py-5 pr-6 text-left transition-colors ${i === index ? 'text-ink' : 'text-ink/45 hover:text-ink/80'}`}
                 aria-label={`Show slide ${i + 1}: ${s.label}`}
               >
-                <span className="absolute inset-x-0 top-0 h-px bg-white/15" />
+                <span className="absolute inset-x-0 top-0 h-px bg-ink/10" />
                 {i === index && (
                   <span
                     key={`bar-${index}-${paused}`}
@@ -140,20 +143,20 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
                     style={{ animationDuration: `${DURATION}ms`, animationPlayState: paused ? 'paused' : 'running' }}
                   />
                 )}
-                {i < index && <span className="absolute left-0 top-0 h-[2px] w-full bg-white/50" />}
+                {i < index && <span className="absolute left-0 top-0 h-[2px] w-full bg-ink/40" />}
                 <span className="eyebrow block text-[10px] opacity-70">{String(i + 1).padStart(2, '0')}</span>
                 <span className="mt-1 block text-sm font-medium">{s.label}</span>
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2 py-4 md:ml-6 md:border-l md:border-white/10 md:pl-6">
-            <span className="eyebrow mr-3 tabular-nums text-white/60 md:hidden">
+          <div className="flex items-center gap-2 py-4 md:ml-6 md:border-l md:border-ink/10 md:pl-6">
+            <span className="eyebrow mr-3 tabular-nums text-ink/60 md:hidden">
               {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
-            <button onClick={() => go(index - 1)} className="grid h-11 w-11 place-items-center border border-white/25 transition hover:border-signal hover:bg-signal hover:text-ink" aria-label="Previous slide">
+            <button onClick={() => go(index - 1)} className="grid h-11 w-11 place-items-center border border-ink/25 text-ink transition hover:border-signal hover:bg-signal hover:text-white" aria-label="Previous slide">
               <ArrowLeft className="h-4 w-4" />
             </button>
-            <button onClick={() => go(index + 1)} className="grid h-11 w-11 place-items-center border border-white/25 transition hover:border-signal hover:bg-signal hover:text-ink" aria-label="Next slide">
+            <button onClick={() => go(index + 1)} className="grid h-11 w-11 place-items-center border border-ink/25 text-ink transition hover:border-signal hover:bg-signal hover:text-white" aria-label="Next slide">
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>

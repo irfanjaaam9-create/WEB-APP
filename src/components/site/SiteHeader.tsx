@@ -26,8 +26,8 @@ export default function SiteHeader({ categories, services, email, whatsapp, what
   const [open, setOpen] = useState<null | 'products' | 'services'>(null);
   const [mobile, setMobile] = useState(false);
 
+  // The homepage hero is light, so the header starts solid there.
   const knownDark =
-    pathname === '/' ||
     ['/equipment', '/products', '/about', '/contact', '/cases', '/machinery-risk-review', '/factory-verification', '/video-factory-visit', '/production-monitoring', '/fat-support', '/loading-supervision'].some(
       (p) => pathname === p || pathname.startsWith(`${p}/`)
     );

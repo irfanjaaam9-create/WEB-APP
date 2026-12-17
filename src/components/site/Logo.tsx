@@ -1,32 +1,28 @@
 import Link from 'next/link';
 
 const NAVY = '#133B5C';
-const AMBER = '#F05A1A';
+const ORANGE = '#F05A1A';
 
 /**
- * MachineGate mark: a gate built from shipping containers, with the export route
- * running out through it. `tone` sets the container colour for light or dark backgrounds.
+ * MachineGate mark: an M whose middle is a check mark, for "inspected and approved".
+ * The two legs take the tone (navy on light, white on dark); the check is always orange.
+ * Drawn as plain shapes on a 100 grid so it needs no clip ids and stays crisp as a favicon.
  */
+export const MARK_PATHS = {
+  legs: ['M6.25 12H21.75V90H6.25Z', 'M78.25 12H93.75V90H78.25Z'],
+  check: ['M17.16 12H21.9L51.55 58.86 38.45 67.14 7.45 18.14Z', 'M30.94 65.17 43.06 74.83 93.13 12H73.31Z'],
+};
+
 export function LogoMark({ tone = 'navy', className = '' }: { tone?: 'navy' | 'white'; className?: string }) {
-  const c = tone === 'white' ? '#ffffff' : NAVY;
-  const rib = tone === 'white' ? '#0e2a45' : '#ffffff';
-  const ribs = [11, 18, 25, 32, 39, 46, 53];
-  const pillar = (x: number) => (
-    <g key={x}>
-      <rect x={x} y={25} width={15} height={31} rx={1.5} fill={c} />
-      <rect x={x + 4.5} y={28.5} width={1.5} height={24} fill={rib} opacity={0.55} />
-      <rect x={x + 9} y={28.5} width={1.5} height={24} fill={rib} opacity={0.55} />
-    </g>
-  );
+  const legs = tone === 'white' ? '#ffffff' : NAVY;
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <rect x={4} y={9} width={56} height={13} rx={1.5} fill={c} />
-      {ribs.map((x) => (
-        <rect key={x} x={x} y={11.5} width={1.5} height={8} fill={rib} opacity={0.5} />
+    <svg viewBox="0 6 100 90" className={className} aria-hidden>
+      {MARK_PATHS.legs.map((d) => (
+        <path key={d} d={d} fill={legs} />
       ))}
-      {pillar(4)}
-      {pillar(45)}
-      <path d="M22.5 37h9.5v-6.5l10.5 10-10.5 10V44h-9.5z" fill={AMBER} />
+      {MARK_PATHS.check.map((d) => (
+        <path key={d} d={d} fill={ORANGE} />
+      ))}
     </svg>
   );
 }
@@ -34,7 +30,7 @@ export function LogoMark({ tone = 'navy', className = '' }: { tone?: 'navy' | 'w
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="group flex items-center gap-3" aria-label="MachineGate home">
-      <LogoMark tone={light ? 'white' : 'navy'} className="h-10 w-10 shrink-0" />
+      <LogoMark tone={light ? 'white' : 'navy'} className="h-9 w-10 shrink-0" />
       <span className="flex flex-col leading-none">
         <span className="font-heading text-[21px] font-bold tracking-[-0.035em]" style={{ fontStretch: '92%' }}>
           <span className={light ? 'text-white' : 'text-[#133B5C]'}>Machine</span>
