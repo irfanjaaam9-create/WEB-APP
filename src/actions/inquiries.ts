@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import Inquiry from '@/models/Inquiry';
 import { requireAdminSession } from '@/lib/session';
@@ -83,7 +84,27 @@ export async function submitInquiry(input: FormData | Record<string, unknown>) {
     }
 
     await connectDB();
-    await Inquiry.create({ ...validatedData, attachmentUrl, attachmentName });
+    const created = await Inquiry.create({ ...validatedData, attachmentUrl, attachmentName });
+
+    // Email the team and acknowledge the buyer after the response is sent, so a
+    // slow or failing mail server never blocks or breaks the submission.
+    after(async () => {
+      const { notifyTeam, acknowledgeBuyer } = await import('@/lib/enquiry-emails');
+      const enquiry = { ...validatedData, id: String(created._id), attachmentUrl, attachmentName };
+      try {
+        await notifyTeam(enquiry);
+      } catch (err) {
+        console.error('[inquiry] team alert failed', err);
+      }
+      try {
+        // One acknowledgement per address per 10 minutes, so the form cannot be used to flood an inbox.
+        const recent = await Inquiry.countDocuments({ email: validatedData.email, createdAt: { $gte: new Date(Date.now() - 10 * 60 * 1000) } });
+        if (recent <= 1) await acknowledgeBuyer(enquiry);
+      } catch (err) {
+        console.error('[inquiry] buyer acknowledgement failed', err);
+      }
+    });
+
     revalidatePath('/admin/inquiries');
     revalidatePath('/admin/leads');
     return { success: true };

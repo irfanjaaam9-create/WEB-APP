@@ -28,7 +28,7 @@ export default function SiteHeader({ categories, services, email, whatsapp, what
 
   const knownDark =
     pathname === '/' ||
-    ['/equipment', '/products', '/about', '/contact', '/cases', '/machinery-risk-review', '/factory-verification', '/production-monitoring', '/fat-support', '/loading-supervision'].some(
+    ['/equipment', '/products', '/about', '/contact', '/cases', '/machinery-risk-review', '/factory-verification', '/video-factory-visit', '/production-monitoring', '/fat-support', '/loading-supervision'].some(
       (p) => pathname === p || pathname.startsWith(`${p}/`)
     );
   const solid = scrolled || mobile || !!open || SOLID_PATHS.includes(pathname) || !knownDark;

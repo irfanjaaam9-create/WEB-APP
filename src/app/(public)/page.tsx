@@ -352,7 +352,7 @@ export default async function HomePage() {
             title="Buyer protection services."
             intro="Use these on their own when you have found a factory yourself and want someone on the ground before you pay."
           />
-          <div className="mt-16 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-16 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <Reveal key={s.slug} delay={i * 70} className="border-b border-r border-line">
                 <Link href={`/${s.slug}`} className="group flex h-full flex-col justify-between gap-12 p-7 transition-colors duration-500 hover:bg-ink hover:text-white">

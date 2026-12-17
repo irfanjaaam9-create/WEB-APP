@@ -345,7 +345,7 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
             <input name="supportEmail" defaultValue={initialData.supportEmail} placeholder="support@machinegatechina.com" className="admin-input" />
           </div>
           <div>
-            <label className="admin-label mb-2 block">Direct Email (Saim)</label>
+            <label className="admin-label mb-2 block">Personal Email (Saim)</label>
             <input name="directEmail" defaultValue={initialData.directEmail} placeholder="saim@machinegatechina.com" className="admin-input" />
           </div>
           <div>

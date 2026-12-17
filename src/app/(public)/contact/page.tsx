@@ -23,7 +23,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     { label: 'Quotes and new projects', address: settings.contactEmail },
     { label: 'General enquiries', address: settings.generalEmail },
     { label: 'After-sales support', address: settings.supportEmail },
-    { label: 'Talk to Saim directly', address: settings.directEmail },
+    { label: 'Personal (Saim)', address: settings.directEmail },
   ].filter((e, i, all) => e.address && all.findIndex((x) => x.address === e.address) === i);
 
   return (

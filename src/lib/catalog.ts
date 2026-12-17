@@ -328,6 +328,11 @@ export const services = [
     short: 'We visit the factory and confirm it is real, capable and actually builds your machine.',
   },
   {
+    slug: 'video-factory-visit',
+    name: 'Video Factory Visit',
+    short: 'A paid live tour of the factory and your machine on WeChat or WhatsApp video.',
+  },
+  {
     slug: 'production-monitoring',
     name: 'Production Monitoring',
     short: 'Photo and video updates at agreed milestones so delays surface early.',
