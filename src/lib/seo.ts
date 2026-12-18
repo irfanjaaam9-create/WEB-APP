@@ -135,3 +135,25 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
     })),
   };
 }
+
+/**
+ * Date the built-in page content last changed. Used as <lastmod> for static pages in the
+ * sitemap, so search engines only see a new date when content really changed.
+ * Bump it when you edit page copy in the code.
+ */
+export const SITE_CONTENT_UPDATED = '2026-12-18';
+
+/** WebPage-family data (AboutPage, ContactPage, CollectionPage…) tied to the site entities. */
+export function webPageSchema({ type = 'WebPage', name, description, path }: { type?: string; name: string; description: string; path: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${SITE_URL}/#organization` },
+  };
+}

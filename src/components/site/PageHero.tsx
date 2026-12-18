@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import OptimizedImg from './OptimizedImg';
 
 type Crumb = { label: string; href?: string };
 
@@ -17,10 +18,9 @@ export default function PageHero({ eyebrow, title, intro, image, video, crumbs =
   return (
     <section className="grain relative overflow-hidden bg-ink text-white">
       {video ? (
-        <video src={video} poster={image} muted loop playsInline autoPlay className="absolute inset-0 h-full w-full object-cover opacity-45" />
+        <video src={video} poster={image} muted loop playsInline autoPlay preload="metadata" className="absolute inset-0 h-full w-full object-cover opacity-45" />
       ) : image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className="absolute inset-0 h-full w-full animate-kenburns object-cover opacity-40" />
+        <OptimizedImg src={image} alt="" eager className="animate-kenburns object-cover opacity-40" />
       ) : (
         <div className="blueprint absolute inset-0" />
       )}

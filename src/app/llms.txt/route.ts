@@ -1,6 +1,7 @@
 import { machineryCategories, services } from '@/lib/catalog';
 import { categorySeo, absoluteUrl } from '@/lib/seo';
 import { serviceContent } from '@/lib/services-content';
+import { guides } from '@/lib/guides';
 
 /**
  * /llms.txt: a plain-text summary of the site for AI assistants and answer engines
@@ -28,6 +29,7 @@ export function GET() {
     '',
     `- [About MachineGate](${absoluteUrl('/about')}): who we are and how we work for the buyer`,
     `- [Projects](${absoluteUrl('/cases')}): sourcing and inspection projects`,
+    ...guides.map((g) => `- [${g.title}](${absoluteUrl(`/guides/${g.slug}`)}): ${g.description}`),
     `- [Contact and quotation request](${absoluteUrl('/contact')}): send machinery requirements; replies within one business day`,
     '',
   ];

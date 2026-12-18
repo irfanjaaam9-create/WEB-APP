@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import OptimizedImg from './OptimizedImg';
 
 export type RailItem = { slug: string; name: string; eyebrow?: string; short: string; image?: string };
 
@@ -47,12 +48,11 @@ export default function CategoryRail({ items }: { items: RailItem[] }) {
             <Link href={`/equipment/${item.slug}`} className="block">
               <div className="relative aspect-[4/5] overflow-hidden bg-ink">
                 {item.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <OptimizedImg
                     src={item.image}
                     alt={item.name}
-                    loading="lazy"
-                    className={`h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06] ${item.image.includes('/hem-') ? 'bg-white object-contain p-10 pb-40' : 'object-cover'}`}
+                    sizes="(min-width: 640px) 420px, 82vw"
+                    className={`transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06] ${item.image.includes('/hem-') ? 'bg-white object-contain p-10 pb-40' : 'object-cover'}`}
                   />
                 ) : (
                   <div className="blueprint flex h-full w-full items-center justify-center">

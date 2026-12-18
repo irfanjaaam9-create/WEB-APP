@@ -35,7 +35,7 @@ export function LogoMark({
 
 export default function Logo({ light = false, animate = false }: { light?: boolean; animate?: boolean }) {
   return (
-    <Link href="/" className="group flex items-center gap-3" aria-label="MachineGate home">
+    <Link href="/" className="group flex items-center gap-3">
       <LogoMark tone={light ? 'white' : 'ink'} animate={animate} className="h-10 w-[35px] shrink-0" />
       <span className="flex flex-col leading-none">
         <span className="font-heading text-[21px] font-bold tracking-[-0.035em]" style={{ fontStretch: '92%' }}>
