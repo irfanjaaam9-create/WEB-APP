@@ -6,6 +6,7 @@ import { getPublicSettings, mergeCategories, whatsappHref } from '@/lib/public-d
 import { services } from '@/lib/catalog';
 import { pageMeta, webPageSchema } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
+import LinkedInIcon from '@/components/site/LinkedInIcon';
 
 export const metadata: Metadata = pageMeta({
   title: 'Contact: Request a Machinery Quotation',
@@ -77,6 +78,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                   </a>
                 </li>
               ))}
+              {settings.linkedin && (
+                <li>
+                  <a href={settings.linkedin} target="_blank" rel="noopener" className="flex items-start gap-4 py-5 hover:text-signal-deep">
+                    <LinkedInIcon className="mt-0.5 h-5 w-5 text-[#0a66c2]" />
+                    <span><span className="block text-xs uppercase tracking-[0.14em] text-steel">LinkedIn</span><span className="font-medium">Connect with Saim</span></span>
+                  </a>
+                </li>
+              )}
               {settings.contactPhone && (
                 <li>
                   <a href={`tel:${settings.contactPhone}`} className="flex items-center gap-4 py-5 hover:text-signal-deep">

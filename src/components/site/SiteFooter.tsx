@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Logo from './Logo';
+import LinkedInIcon from './LinkedInIcon';
 import type { PublicSettings } from '@/lib/public-data';
 import { whatsappHref } from '@/lib/public-data';
 import type { MachineryCategory } from '@/lib/catalog';
@@ -31,6 +32,11 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
                 <a href={wa} target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white">WhatsApp {settings.whatsapp}</a>
               )}
               {settings.wechat && <p className="text-white/70">WeChat {settings.wechat}</p>}
+              {settings.linkedin && (
+                <a href={settings.linkedin} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-white/70 hover:text-white" aria-label="MachineGate on LinkedIn">
+                  <LinkedInIcon className="h-4 w-4" /> LinkedIn
+                </a>
+              )}
               <ul className="space-y-1 pt-2 text-sm text-white/55">
                 {[
                   ['Projects', settings.contactEmail],
