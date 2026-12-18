@@ -79,7 +79,7 @@ const defaults: PublicSettings = {
   directEmail: 'saim@machinegatechina.com',
   address: 'Qingdao, Shandong, China',
   officeHours: 'Mon to Sat, 9:00 to 18:00 China Standard Time (GMT+8)',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/fareed-zahid-b50a05263',
   facebook: '',
   youtube: '',
   heroSlides: [],
@@ -114,7 +114,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
       directEmail: clean(s.directEmail, defaults.directEmail),
       address: clean(s.address, defaults.address),
       officeHours: clean(s.officeHours, defaults.officeHours),
-      linkedin: clean(s.linkedin),
+      linkedin: clean(s.linkedin, defaults.linkedin),
       facebook: clean(s.facebook),
       youtube: clean(s.youtube),
       heroSlides: (Array.isArray(s.heroSlides) ? s.heroSlides : [])

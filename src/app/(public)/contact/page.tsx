@@ -82,7 +82,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 <li>
                   <a href={settings.linkedin} target="_blank" rel="noopener" className="flex items-start gap-4 py-5 hover:text-signal-deep">
                     <LinkedInIcon className="mt-0.5 h-5 w-5 text-[#0a66c2]" />
-                    <span><span className="block text-xs uppercase tracking-[0.14em] text-steel">LinkedIn</span><span className="font-medium">Connect with Saim</span></span>
+                    <span><span className="block text-xs uppercase tracking-[0.14em] text-steel">LinkedIn</span><span className="font-medium">Connect on LinkedIn</span></span>
                   </a>
                 </li>
               )}
