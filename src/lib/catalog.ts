@@ -14,7 +14,7 @@ export type CategoryModel = {
   specs: string[];
 };
 
-export type MediaItem = { type: 'image' | 'video'; src: string; poster?: string; caption: string };
+export type MediaItem = { type: 'image' | 'video'; src: string; poster?: string; caption: string; position?: string };
 
 export type MachineryCategory = {
   slug: string;
@@ -65,6 +65,9 @@ export const machineryCategories: MachineryCategory[] = [
       { type: 'image', src: '/media/wood-chipper-inspection.jpg', caption: 'Wood chipper inspection with an overseas buyer' },
       { type: 'image', src: '/media/drum-chipper-inspection.jpg', caption: 'Drum chipper check before packing' },
       { type: 'image', src: '/media/wood-chipper-wide.jpg', caption: 'Reviewing the line layout on the factory floor' },
+      { type: 'video', src: '/media/drum-chipper-running.mp4', poster: '/media/drum-chipper-running-poster.jpg', caption: 'Drum chipper running, with chips carried away on the conveyor' },
+      { type: 'image', src: '/media/drum-chipper-workshop.jpg', caption: 'Drum wood chipper on the factory floor' },
+      { type: 'video', src: '/media/drum-chipper-walkaround.mp4', poster: '/media/drum-chipper-walkaround-poster.jpg', caption: 'Drum chipper walk-around: infeed conveyor, body and drive' },
     ],
   },
   {
@@ -226,6 +229,13 @@ export const machineryCategories: MachineryCategory[] = [
       { type: 'video', src: '/media/pellet-mill-inspection.mp4', poster: '/media/pellet-mill-inspection-poster.jpg', caption: 'Ring-die pellet mill inspection' },
       { type: 'video', src: '/media/pellets-conveyor.mp4', poster: '/media/pellets-conveyor-poster.jpg', caption: 'Finished pellets on the cooling conveyor' },
       { type: 'image', src: '/media/pellet-line-layout.jpg', caption: 'Complete line layout planned before production' },
+      { type: 'image', src: '/media/ring-die-pellet-mill.jpg', caption: 'Vertical ring-die pellet mill on the factory floor' },
+      { type: 'video', src: '/media/pellet-mill-output.mp4', poster: '/media/pellet-mill-output-poster.jpg', caption: 'Fresh pellets coming off the ring die' },
+      { type: 'image', src: '/media/ring-dies.jpg', caption: 'Spare ring dies at the workshop' },
+      { type: 'image', src: '/media/rotary-drum-dryer.jpg', caption: 'Rotary drum dryer in the workshop' },
+      { type: 'video', src: '/media/chips-to-hammer-mill.mp4', poster: '/media/chips-to-hammer-mill-poster.jpg', caption: 'Wood chips conveyed to the hammer mill' },
+      { type: 'image', src: '/media/pellet-line-layout-full.jpg', caption: 'Line layout from chipping and drying to pelletising and bagging' },
+      { type: 'image', src: '/media/pellets-in-hand.jpg', caption: 'Checking finished pellets by hand', position: '50% 45%' },
     ],
   },
   {
