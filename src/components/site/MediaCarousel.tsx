@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 
-export type CarouselMedia = { type: 'image' | 'video'; src: string; poster?: string; caption: string };
+export type CarouselMedia = { type: 'image' | 'video'; src: string; poster?: string; caption: string; /** CSS object-position, e.g. '50% 30%' for portrait shots */ position?: string };
 
 /** Full-width media slider: one large frame, captions, thumbnails. Videos play muted while active. */
 export default function MediaCarousel({ items, dark = true }: { items: CarouselMedia[]; dark?: boolean }) {
@@ -47,10 +47,11 @@ export default function MediaCarousel({ items, dark = true }: { items: CarouselM
                 preload="metadata"
                 onEnded={() => go(index + 1)}
                 className="h-full w-full object-cover"
+                style={m.position ? { objectPosition: m.position } : undefined}
               />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={m.src} alt={m.caption} loading="lazy" className={`h-full w-full object-cover ${i === index ? 'animate-kenburns' : ''}`} />
+              <img src={m.src} alt={m.caption} loading="lazy" className={`h-full w-full object-cover ${i === index ? 'animate-kenburns' : ''}`} style={m.position ? { objectPosition: m.position } : undefined} />
             )}
           </div>
         ))}
@@ -85,7 +86,7 @@ export default function MediaCarousel({ items, dark = true }: { items: CarouselM
               aria-label={`Show ${m.caption}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={m.type === 'video' ? m.poster : m.src} alt="" className="h-full w-full object-cover" />
+              <img src={m.type === 'video' ? m.poster : m.src} alt="" className="h-full w-full object-cover" style={m.position ? { objectPosition: m.position } : undefined} />
               {m.type === 'video' && (
                 <span className="absolute inset-0 grid place-items-center bg-ink/30">
                   <Play className="h-5 w-5 fill-white text-white" />

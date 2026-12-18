@@ -304,6 +304,10 @@ export default async function HomePage() {
           </div>
           <MediaCarousel
             items={[
+              { type: 'video', src: '/media/excavator-test-drive.mp4', poster: '/media/excavator-test-drive-poster.jpg', caption: 'A visiting buyer test-drives a mini excavator at the factory' },
+              { type: 'image', src: '/media/buyers-office-visit.jpg', caption: 'Overseas buyers on a factory visit in China', position: '50% 28%' },
+              { type: 'video', src: '/media/excavator-showroom-visit.mp4', poster: '/media/excavator-showroom-visit-poster.jpg', caption: 'Walking a mini excavator showroom with overseas buyers' },
+              { type: 'image', src: '/media/buyers-excavator-floor.jpg', caption: 'Going over a mini excavator with buyers on the factory floor', position: '50% 80%' },
               { type: 'video', src: '/media/roll-forming-floor.mp4', poster: '/media/roll-forming-floor-poster.jpg', caption: 'Walking a roll forming plant with an overseas buyer' },
               { type: 'image', src: '/media/inspection-samples.jpg', caption: 'Profile samples checked against the buyer’s drawing' },
               { type: 'video', src: '/media/pellet-mill-inspection.mp4', poster: '/media/pellet-mill-inspection-poster.jpg', caption: 'Ring-die pellet mill inspection' },
