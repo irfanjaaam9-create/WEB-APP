@@ -5,7 +5,8 @@ import PageHero from '@/components/site/PageHero';
 import Reveal from '@/components/site/Reveal';
 import CtaBand from '@/components/site/CtaBand';
 import { getPublicSettings } from '@/lib/public-data';
-import { pageMeta } from '@/lib/seo';
+import { pageMeta, webPageSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 
 export const revalidate = 60;
 
@@ -26,6 +27,7 @@ export default async function AboutPage() {
   const settings = await getPublicSettings();
   return (
     <>
+      <JsonLd data={webPageSchema({ type: 'AboutPage', name: 'About MachineGate', description: 'MachineGate is a sourcing and export partner based in Qingdao, China, working for overseas machinery buyers.', path: '/about' })} />
       <PageHero
         eyebrow="About MachineGate"
         title="Your people on the ground in China."

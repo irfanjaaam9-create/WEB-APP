@@ -84,6 +84,7 @@ export default function SiteHeader({ categories, services, email, whatsapp, what
           </button>
           <Link href="/#process" className={linkBase} onMouseEnter={() => setOpen(null)}>How we work</Link>
           <Link href="/cases" className={linkBase} onMouseEnter={() => setOpen(null)}>Projects</Link>
+          <Link href="/guides" className={linkBase} onMouseEnter={() => setOpen(null)}>Guides</Link>
           <Link href="/about" className={linkBase} onMouseEnter={() => setOpen(null)}>About</Link>
         </nav>
 
@@ -153,6 +154,7 @@ export default function SiteHeader({ categories, services, email, whatsapp, what
           <div className="mt-8 grid gap-2 text-lg font-medium">
             <Link href="/#process">How we work</Link>
             <Link href="/cases">Projects</Link>
+            <Link href="/guides">Guides</Link>
             <Link href="/about">About</Link>
           </div>
           <Link href="/contact" className="btn-primary mt-8 w-full">Request a quote <ArrowRight className="h-4 w-4" /></Link>

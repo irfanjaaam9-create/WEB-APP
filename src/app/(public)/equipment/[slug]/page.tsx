@@ -12,6 +12,7 @@ import { categorySeo, pageMeta, snippet, breadcrumbSchema, absoluteUrl, SITE_URL
 import JsonLd from '@/components/seo/JsonLd';
 import FaqSection from '@/components/site/FaqSection';
 import { categoryFaqs } from '@/lib/faq-content';
+import { guides } from '@/lib/guides';
 
 export const revalidate = 60;
 
@@ -227,6 +228,23 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                 </Reveal>
               ))}
             </ol>
+          </div>
+        </section>
+      )}
+
+      {guides.some((g) => g.related.some((r) => r.href === `/equipment/${category.slug}`)) && (
+        <section className="border-t border-line bg-paper py-14">
+          <div className="shell">
+            <div className="eyebrow text-steel">Buyer guide</div>
+            <ul className="mt-4 space-y-3">
+              {guides
+                .filter((g) => g.related.some((r) => r.href === `/equipment/${category.slug}`))
+                .map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/guides/${g.slug}`} className="font-heading text-2xl font-semibold tracking-[-0.02em] underline decoration-line underline-offset-4 hover:text-signal-deep">{g.title}</Link>
+                  </li>
+                ))}
+            </ul>
           </div>
         </section>
       )}

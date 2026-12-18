@@ -35,6 +35,7 @@ export default function FloatingContact({ whatsapp, email }: { whatsapp: string;
         onClick={() => setOpen(!open)}
         className="flex h-14 items-center gap-3 bg-ink px-5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(14,42,69,0.35)] transition hover:bg-ink-2"
         aria-expanded={open}
+        aria-label={open ? 'Close contact options' : 'Talk to us'}
       >
         {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5 text-signal" />}
         <span className="hidden sm:inline">{open ? 'Close' : 'Talk to us'}</span>

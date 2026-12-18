@@ -4,7 +4,8 @@ import PageHero from '@/components/site/PageHero';
 import InquiryForm from '@/components/site/InquiryForm';
 import { getPublicSettings, mergeCategories, whatsappHref } from '@/lib/public-data';
 import { services } from '@/lib/catalog';
-import { pageMeta } from '@/lib/seo';
+import { pageMeta, webPageSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = pageMeta({
   title: 'Contact: Request a Machinery Quotation',
@@ -30,6 +31,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
+      <JsonLd data={webPageSchema({ type: 'ContactPage', name: 'Contact MachineGate', description: 'Send machinery requirements to MachineGate in Qingdao, China.', path: '/contact' })} />
       <PageHero
         eyebrow="Contact"
         title="Tell us what you need to produce."

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
+import OptimizedImg from './OptimizedImg';
 
 export type CarouselMedia = { type: 'image' | 'video'; src: string; poster?: string; caption: string; /** CSS object-position, e.g. '50% 30%' for portrait shots */ position?: string };
 
@@ -44,14 +45,13 @@ export default function MediaCarousel({ items, dark = true }: { items: CarouselM
                 poster={m.poster}
                 muted
                 playsInline
-                preload="metadata"
+                preload="none"
                 onEnded={() => go(index + 1)}
                 className="h-full w-full object-cover"
                 style={m.position ? { objectPosition: m.position } : undefined}
               />
             ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={m.src} alt={m.caption} loading="lazy" className={`h-full w-full object-cover ${i === index ? 'animate-kenburns' : ''}`} style={m.position ? { objectPosition: m.position } : undefined} />
+              <OptimizedImg src={m.src} alt={m.caption} sizes="(min-width: 1400px) 1300px, 100vw" className={`object-cover ${i === index ? 'animate-kenburns' : ''}`} style={m.position ? { objectPosition: m.position } : undefined} />
             )}
           </div>
         ))}
@@ -85,8 +85,9 @@ export default function MediaCarousel({ items, dark = true }: { items: CarouselM
               className={`relative aspect-[4/3] w-28 shrink-0 overflow-hidden transition md:w-36 ${i === index ? 'ring-2 ring-signal' : 'opacity-50 hover:opacity-90'}`}
               aria-label={`Show ${m.caption}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={m.type === 'video' ? m.poster : m.src} alt="" className="h-full w-full object-cover" style={m.position ? { objectPosition: m.position } : undefined} />
+              {(m.type === 'video' ? m.poster : m.src) && (
+                <OptimizedImg src={(m.type === 'video' ? m.poster : m.src) as string} alt="" sizes="144px" className="object-cover" style={m.position ? { objectPosition: m.position } : undefined} />
+              )}
               {m.type === 'video' && (
                 <span className="absolute inset-0 grid place-items-center bg-ink/30">
                   <Play className="h-5 w-5 fill-white text-white" />

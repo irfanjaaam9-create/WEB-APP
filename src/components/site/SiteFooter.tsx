@@ -38,7 +38,7 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
                   ['Support', settings.supportEmail],
                   ['Personal', settings.directEmail],
                 ].filter(([, a], i, all) => a && all.findIndex(([, b]) => b === a) === i).map(([label, a]) => (
-                  <li key={a}><span className="inline-block w-20 text-white/35">{label}</span><a href={`mailto:${a}`} className="hover:text-white">{a}</a></li>
+                  <li key={a}><span className="inline-block w-20 text-white/55">{label}</span><a href={`mailto:${a}`} className="hover:text-white">{a}</a></li>
                 ))}
               </ul>
             </div>
@@ -67,6 +67,7 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
                 <li><Link href="/about" className="hover:text-signal">About MachineGate</Link></li>
                 <li><Link href="/#process" className="hover:text-signal">How we work</Link></li>
                 <li><Link href="/cases" className="hover:text-signal">Projects</Link></li>
+                <li><Link href="/guides" className="hover:text-signal">Buyer guides</Link></li>
                 <li><Link href="/contact" className="hover:text-signal">Contact</Link></li>
               </ul>
               <div className="eyebrow mt-10 text-white/45">Office</div>

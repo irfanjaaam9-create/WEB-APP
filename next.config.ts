@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [new URL('https://res.cloudinary.com/**')],
+    minimumCacheTTL: 2678400, // 31 days; /media photos rarely change
+  },
   experimental: {
     // Contact form accepts one attachment up to 8 MB (drawings, quotations, photos)
     serverActions: { bodySizeLimit: '9mb' },

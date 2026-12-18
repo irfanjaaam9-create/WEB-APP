@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
+import OptimizedImg from './OptimizedImg';
 
 export type HeroSlide = {
   label: string;
@@ -20,10 +21,15 @@ const DURATION = 7000;
 export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]; primaryCta: { href: string; label: string } }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // The first slide's text shows at once (no fade-in) so it paints fast for visitors and search engines.
+  const [moved, setMoved] = useState(false);
   const touchX = useRef<number | null>(null);
   const count = slides.length;
 
-  const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
+  const go = useCallback((next: number) => {
+    setMoved(true);
+    setIndex(((next % count) + count) % count);
+  }, [count]);
 
   useEffect(() => {
     if (paused || count < 2) return;
@@ -67,23 +73,23 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
           {s.video ? (
             <video
               className="h-full w-full object-cover"
-              src={s.video}
+              src={i === index ? s.video : undefined}
               poster={s.poster}
               muted
               loop
               playsInline
               autoPlay
-              preload={i === 0 ? 'auto' : 'none'}
+              preload={i === index ? 'auto' : 'none'}
             />
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={s.image}
-              alt=""
-              className={`h-full w-full object-cover ${i === index ? 'animate-kenburns' : ''}`}
-              fetchPriority={i === 0 ? 'high' : 'low'}
-              loading={i === 0 ? 'eager' : 'lazy'}
-            />
+            s.image && (
+              <OptimizedImg
+                src={s.image}
+                alt=""
+                className={`object-cover ${i === index ? 'animate-kenburns' : ''}`}
+                eager={i === 0}
+              />
+            )
           )}
         </div>
       ))}
@@ -95,23 +101,23 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
 
       <div className="shell relative -mt-16 flex flex-col justify-end pb-28 md:mt-0 md:h-full md:pb-44 md:pt-32">
         <div className="max-w-4xl">
-          <div key={`label-${index}`} className="eyebrow mb-6 flex items-center gap-3 text-signal-deep animate-[fadeUp_0.8s_ease-out_both]">
+          <div key={`label-${index}`} className={`eyebrow mb-6 flex items-center gap-3 text-signal-deep${moved ? ' animate-[fadeUp_0.8s_ease-out_both]' : ''}`}>
             <span className="tabular-nums">{String(index + 1).padStart(2, '0')}</span>
             <span className="h-px w-10 bg-signal/60" />
             <span>{slide.label}</span>
           </div>
           <h1
             key={`title-${index}`}
-            className="h-display text-[2.75rem] text-ink sm:text-6xl lg:text-[5.5rem] animate-[fadeUp_0.9s_0.05s_ease-out_both]"
+            className={`h-display text-[2.75rem] text-ink sm:text-6xl lg:text-[5.5rem]${moved ? ' animate-[fadeUp_0.9s_0.05s_ease-out_both]' : ''}`}
           >
             {slide.title}
           </h1>
           {slide.subtitle && (
-            <p key={`sub-${index}`} className="mt-5 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg md:mt-7 md:text-xl animate-[fadeUp_0.9s_0.15s_ease-out_both]">
+            <p key={`sub-${index}`} className={`mt-5 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg md:mt-7 md:text-xl${moved ? ' animate-[fadeUp_0.9s_0.15s_ease-out_both]' : ''}`}>
               {slide.subtitle}
             </p>
           )}
-          <div key={`cta-${index}`} className="mt-8 flex flex-wrap gap-3 md:mt-10 md:gap-4 animate-[fadeUp_0.9s_0.25s_ease-out_both]">
+          <div key={`cta-${index}`} className={`mt-8 flex flex-wrap gap-3 md:mt-10 md:gap-4${moved ? ' animate-[fadeUp_0.9s_0.25s_ease-out_both]' : ''}`}>
             <Link href={primaryCta.href} className="btn-secondary">
               {primaryCta.label} <ArrowRight className="h-4 w-4" />
             </Link>

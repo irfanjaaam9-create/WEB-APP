@@ -8,6 +8,7 @@ import { services } from '@/lib/catalog';
 import { getPublicSettings } from '@/lib/public-data';
 import FaqSection from './FaqSection';
 import { serviceFaqs } from '@/lib/faq-content';
+import { guides } from '@/lib/guides';
 
 export default async function ServicePage({ slug }: { slug: keyof typeof serviceContent | string }) {
   const s = serviceContent[slug];
@@ -62,6 +63,19 @@ export default async function ServicePage({ slug }: { slug: keyof typeof service
       </section>
 
       <FaqSection faqs={serviceFaqs[s.slug] || []} title={`${s.name}: common questions.`} />
+
+      {guides.some((g) => g.related.some((r) => r.href === `/${s.slug}`)) && (
+        <section className="border-t border-line bg-paper py-12">
+          <div className="shell">
+            <div className="eyebrow text-steel">Read next</div>
+            {guides
+              .filter((g) => g.related.some((r) => r.href === `/${s.slug}`))
+              .map((g) => (
+                <Link key={g.slug} href={`/guides/${g.slug}`} className="mt-3 block font-heading text-2xl font-semibold tracking-[-0.02em] underline decoration-line underline-offset-4 hover:text-signal-deep">{g.title}</Link>
+              ))}
+          </div>
+        </section>
+      )}
 
       <section className="border-t border-line bg-paper-2 py-16">
         <div className="shell">
