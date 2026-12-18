@@ -76,8 +76,8 @@ export default function SiteFooter({ settings, categories }: { settings: PublicS
           </div>
         </div>
 
-        <div className="mt-24 select-none overflow-hidden" aria-hidden>
-          <div className="font-heading text-[15.5vw] font-semibold leading-[0.78] tracking-[-0.06em] text-white/[0.06]">MachineGate</div>
+        <div className="@container mt-24 select-none pb-6" aria-hidden>
+          <div className="whitespace-nowrap font-heading text-[17.5cqw] font-semibold leading-[0.8] tracking-[-0.05em] text-white">MachineGate</div>
         </div>
 
         <div className="flex flex-col gap-4 border-t border-white/10 py-8 text-sm text-white/45 md:flex-row md:items-center md:justify-between">
