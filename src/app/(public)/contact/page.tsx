@@ -7,6 +7,7 @@ import { services } from '@/lib/catalog';
 import { pageMeta, webPageSchema } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
 import LinkedInIcon from '@/components/site/LinkedInIcon';
+import InstagramIcon from '@/components/site/InstagramIcon';
 
 export const metadata: Metadata = pageMeta({
   title: 'Contact: Request a Machinery Quotation',
@@ -83,6 +84,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                   <a href={settings.linkedin} target="_blank" rel="noopener" className="flex items-start gap-4 py-5 hover:text-signal-deep">
                     <LinkedInIcon className="mt-0.5 h-5 w-5 text-[#0a66c2]" />
                     <span><span className="block text-xs uppercase tracking-[0.14em] text-steel">LinkedIn</span><span className="font-medium">Connect on LinkedIn</span></span>
+                  </a>
+                </li>
+              )}
+              {settings.instagram && (
+                <li>
+                  <a href={settings.instagram} target="_blank" rel="noopener" className="flex items-start gap-4 py-5 hover:text-signal-deep">
+                    <InstagramIcon className="mt-0.5 h-5 w-5 text-[#d62976]" />
+                    <span><span className="block text-xs uppercase tracking-[0.14em] text-steel">Instagram</span><span className="font-medium">@machinegate155</span></span>
                   </a>
                 </li>
               )}

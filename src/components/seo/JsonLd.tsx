@@ -14,7 +14,7 @@ export default function JsonLd({ data }: { data: object | object[] }) {
 /** Organization + WebSite data, built only from the public site settings (nothing invented). */
 export function siteSchema(settings: PublicSettings) {
   const phone = settings.contactPhone || settings.whatsapp;
-  const sameAs = [settings.linkedin, settings.facebook, settings.youtube].filter((u) => /^https?:\/\//.test(u));
+  const sameAs = [settings.linkedin, settings.facebook, settings.youtube, settings.instagram].filter((u) => /^https?:\/\//.test(u));
 
   const organization = {
     '@context': 'https://schema.org',

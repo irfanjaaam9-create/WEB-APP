@@ -185,6 +185,7 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
       facebook: formData.get('facebook'),
       linkedin: formData.get('linkedin'),
       youtube: formData.get('youtube'),
+      instagram: formData.get('instagram'),
       companyName: formData.get('companyName'),
       companyTagline: formData.get('companyTagline'),
       footerText: formData.get('footerText'),
@@ -374,6 +375,10 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
           <div>
             <label className="admin-label mb-2 block">YouTube URL</label>
             <input name="youtube" defaultValue={initialData.youtube} className="admin-input" />
+          </div>
+          <div>
+            <label className="admin-label mb-2 block">Instagram URL</label>
+            <input name="instagram" defaultValue={initialData.instagram} className="admin-input" />
           </div>
         </div>
       </div>

@@ -96,6 +96,7 @@ export interface ISiteSettings extends Document {
   linkedin?: string;
   facebook?: string;
   youtube?: string;
+  instagram?: string;
   companyName: string;
   companyTagline: string;
   footerText: string;
@@ -187,6 +188,7 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
     linkedin: { type: String, default: '' },
     facebook: { type: String, default: '' },
     youtube: { type: String, default: '' },
+    instagram: { type: String, default: '' },
     companyName: { type: String, default: 'MachineGate' },
     companyTagline: { type: String, default: 'Machinery sourcing and export partner in China' },
     footerText: {

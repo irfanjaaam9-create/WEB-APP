@@ -58,6 +58,7 @@ export type PublicSettings = {
   linkedin: string;
   facebook: string;
   youtube: string;
+  instagram: string;
   heroSlides: { imageUrl: string; title: string; subtitle?: string; ctaText?: string; ctaLink?: string }[];
   faqs: { question: string; answer: string }[];
   policyPages: { title: string; slug: string }[];
@@ -82,6 +83,7 @@ const defaults: PublicSettings = {
   linkedin: 'https://www.linkedin.com/in/fareed-zahid-b50a05263',
   facebook: '',
   youtube: '',
+  instagram: 'https://www.instagram.com/machinegate155',
   heroSlides: [],
   faqs: [],
   policyPages: [],
@@ -117,6 +119,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
       linkedin: clean(s.linkedin, defaults.linkedin),
       facebook: clean(s.facebook),
       youtube: clean(s.youtube),
+      instagram: clean(s.instagram, defaults.instagram),
       heroSlides: (Array.isArray(s.heroSlides) ? s.heroSlides : [])
         .filter((slide: any) => slide?.imageUrl && !LEGACY_PATTERN.test(`${slide.title} ${slide.subtitle}`))
         .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0)),
