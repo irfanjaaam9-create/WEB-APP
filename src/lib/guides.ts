@@ -289,6 +289,180 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'fiber-laser-cutting-machine-buying-checklist',
+    title: 'Fiber laser cutting machine buying checklist: what to confirm before you order from China',
+    metaTitle: 'Fiber Laser Cutting Machine Buying Checklist (China Import Guide)',
+    description:
+      'What to confirm before ordering a fiber laser cutter from China: laser source, cutting head and controller brands, cutting samples, bed size, chiller, software licence, training and crating.',
+    updated: '2026-12-19',
+    image: '/media/laser-factory-walk-poster.jpg',
+    imageAlt: 'Walking a fiber laser cutting machine factory floor in China',
+    related: [
+      { label: 'Fiber laser cutting machines', href: '/equipment/fiber-laser-cutting' },
+      { label: 'FAT Support', href: '/fat-support' },
+      { label: 'Video Factory Visit', href: '/video-factory-visit' },
+    ],
+    summary:
+      'Before ordering a fiber laser cutting machine from China, confirm in writing the laser source, cutting head and CNC controller brands and power, then check them on the actual machine. Ask for cutting samples on your own material and thickness, confirm bed size, table exchange and chiller capacity, and agree the software language, licence and training before you pay the balance. Most disputes come from components that differ from the quotation.',
+    sections: [
+      {
+        heading: 'Start from the parts you will cut',
+        paragraphs: [
+          'Laser power and machine type follow from your work, not the other way round. List the materials, thicknesses and part sizes you cut most often, and the few hardest jobs you need to handle.',
+        ],
+        list: [
+          'Materials: mild steel, stainless, aluminium, galvanised, brass or copper',
+          'Thickness range you cut daily, and the maximum you must be able to cut',
+          'Largest sheet or tube size, which sets the bed or chuck size',
+          'Whether you need sheet only, tube only, or both',
+          'Assist gas you will use: oxygen, nitrogen or compressed air',
+        ],
+      },
+      {
+        heading: 'Choose the machine type',
+        table: {
+          head: ['Type', 'Suits', 'Points to check'],
+          rows: [
+            ['Open-bed sheet cutter', 'Lower volumes, budget-conscious workshops', 'Guarding, fume extraction, loading time'],
+            ['Enclosed exchange-table cutter', 'Higher volumes, higher laser power', 'Table exchange time, enclosure safety, footprint'],
+            ['Tube and profile cutter', 'Pipe, box section and profiles', 'Chuck range, tube length, loading system'],
+            ['Handheld welder or cleaner', 'Welding and surface cleaning, not cutting', 'Power, cooling, operator safety equipment'],
+          ],
+        },
+      },
+      {
+        heading: 'Confirm the key components by brand and model',
+        paragraphs: [
+          'The laser source, cutting head and controller decide cutting quality, reliability and how easily you can get service. Quotations sometimes list a well-known brand and ship a different one. Write the brand, model and power of each into the contract, and check the labels on the machine before it ships.',
+        ],
+        list: [
+          'Laser source: brand, model and rated power',
+          'Cutting head: brand, model, autofocus or manual focus',
+          'CNC controller and nesting software: brand and version',
+          'Chiller: brand and cooling capacity matched to the laser power',
+          'Servo motors, drives, rack and guide rails',
+        ],
+      },
+      {
+        heading: 'Ask for cutting samples on your material',
+        paragraphs: [
+          'Send a drawing of a typical part and ask the factory to cut it on your material and thickness, on the machine model you are buying. Ask for a video of the cut and photos of the edge. This shows real edge quality far better than a brochure.',
+        ],
+      },
+      {
+        heading: 'Software, training and spare parts',
+        list: [
+          'Software language and whether the licence is permanent or time-limited',
+          'Training: remote, at the factory, or on site, and who pays travel',
+          'Consumables and spares to order with the machine: nozzles, protective lenses, ceramic rings',
+          'Manuals and electrical drawings in English',
+          'How remote support works and in which time zone',
+        ],
+      },
+      {
+        heading: 'What to check before shipment',
+        list: [
+          'Component labels match the contract: source, head, controller, chiller',
+          'Test cut of your sample part on the finished machine, filmed',
+          'Bed size, table exchange and chuck range measured',
+          'Safety enclosure, interlocks and emergency stops working',
+          'Crating, moisture protection and fixing of the cutting head for sea freight',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I know the laser source on the machine is the one I paid for?',
+        answer:
+          'Write the brand, model and power into the contract, then check the nameplate and serial number on the source itself during the factory test, on video or in person, before paying the balance.',
+      },
+      {
+        question: 'Is a higher laser power always better?',
+        answer:
+          'No. Higher power cuts thicker material and cuts faster, but costs more to buy and run. Choose the power from the thickness you cut most often, with some margin for your hardest regular job.',
+      },
+    ],
+  },
+  {
+    slug: 'factory-acceptance-test-checklist',
+    title: 'Factory acceptance test (FAT) checklist for machinery bought from China',
+    metaTitle: 'Factory Acceptance Test (FAT) Checklist for Machinery from China',
+    description:
+      'How to run a factory acceptance test on machinery before it leaves China: what to agree in advance, what to check on the day, how to record results and when to pay the balance.',
+    updated: '2026-12-19',
+    image: '/media/inspection-samples.jpg',
+    imageAlt: 'Profile samples checked against the buyer drawing during a factory acceptance test',
+    related: [
+      { label: 'FAT Support', href: '/fat-support' },
+      { label: 'Production Monitoring', href: '/production-monitoring' },
+      { label: 'Loading Supervision', href: '/loading-supervision' },
+      { label: 'Roll forming machines', href: '/equipment/roll-forming' },
+    ],
+    summary:
+      'A factory acceptance test (FAT) is a run of the finished machine at the factory, checked against your signed technical agreement, before the balance is paid and the machine is packed. Agree the test method, material and pass criteria in advance, check components, output, dimensions and safety on the day, record everything on video, and list any defects to fix before shipment.',
+    sections: [
+      {
+        heading: 'Agree the test before production starts',
+        paragraphs: [
+          'A FAT only protects you if both sides agreed beforehand what a pass means. Put the test into the contract or technical agreement, so the factory cannot redefine it on the day.',
+        ],
+        list: [
+          'Which material, size and quantity will be run, and who supplies it',
+          'Output to be demonstrated, and for how long the machine must run',
+          'Dimensional tolerances for the finished product, measured how',
+          'Components to be checked by brand and model',
+          'Who attends: you, an inspector, or a live video session',
+          'Balance payment due only after a passed FAT',
+        ],
+      },
+      {
+        heading: 'On the day: what to check',
+        list: [
+          'Component labels match the contract: motors, PLC, hydraulics, drives, key parts',
+          'Machine runs continuously for the agreed time without stopping',
+          'Output speed measured, not taken from the display alone',
+          'Finished samples measured against your drawing',
+          'Safety guards, interlocks and emergency stops tested',
+          'Electrical cabinet: voltage and frequency match your factory, wiring labelled',
+          'Spare parts, tools and manuals present as listed',
+        ],
+      },
+      {
+        heading: 'Record the results',
+        paragraphs: [
+          'Film the test continuously, photograph nameplates and measurements, and write a short report listing what passed and what did not. Ask the factory to sign or confirm the defect list in writing, with a date for each fix.',
+        ],
+      },
+      {
+        heading: 'If the machine does not pass',
+        paragraphs: [
+          'Do not pay the balance until the listed defects are fixed and checked again, on video at least. Small issues can be fixed and re-filmed. Problems with output, dimensions or the wrong components need a second test.',
+        ],
+      },
+      {
+        heading: 'After a passed FAT',
+        list: [
+          'Confirm packing method and moisture protection for sea freight',
+          'Check that the same machine that passed is the one being crated',
+          'Supervise container loading and lashing',
+          'Keep the FAT video and report for installation and any warranty claim',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can a factory acceptance test be done remotely?',
+        answer:
+          'Yes. A live video FAT works well when the test plan is agreed in advance and someone on site moves the camera to the nameplates, measurements and finished samples you ask to see.',
+      },
+      {
+        question: 'What is the difference between FAT and pre-shipment inspection?',
+        answer:
+          'A FAT runs the machine to prove it works as agreed. A pre-shipment inspection checks quantity, condition, packing and markings before loading. Machinery buyers usually need both.',
+      },
+    ],
+  },
 ];
 
 export function getGuide(slug: string) {

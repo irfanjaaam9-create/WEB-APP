@@ -23,6 +23,18 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
   const [paused, setPaused] = useState(false);
   // The first slide's text shows at once (no fade-in) so it paints fast for visitors and search engines.
   const [moved, setMoved] = useState(false);
+  // Videos start downloading only after the page has loaded, so the poster image is the
+  // first thing painted (better LCP on slow mobile connections).
+  const [videoReady, setVideoReady] = useState(false);
+  useEffect(() => {
+    const start = () => setVideoReady(true);
+    if (document.readyState === 'complete') {
+      const t = setTimeout(start, 300);
+      return () => clearTimeout(t);
+    }
+    window.addEventListener('load', start, { once: true });
+    return () => window.removeEventListener('load', start);
+  }, []);
   const touchX = useRef<number | null>(null);
   const count = slides.length;
 
@@ -71,16 +83,20 @@ export default function HeroSlider({ slides, primaryCta }: { slides: HeroSlide[]
           aria-hidden={i !== index}
         >
           {s.video ? (
+            <>
+            {s.poster && (
+              <OptimizedImg src={s.poster} alt="" className="object-cover" eager={i === 0} />
+            )}
             <video
-              className="h-full w-full object-cover"
-              src={i === index ? s.video : undefined}
-              poster={s.poster}
+              className="relative h-full w-full object-cover"
+              src={videoReady && i === index ? s.video : undefined}
               muted
               loop
               playsInline
               autoPlay
               preload={i === index ? 'auto' : 'none'}
             />
+            </>
           ) : (
             s.image && (
               <OptimizedImg

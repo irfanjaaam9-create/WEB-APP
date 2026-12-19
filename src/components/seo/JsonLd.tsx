@@ -1,5 +1,6 @@
 import { AREAS_SERVED, SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/seo';
 import type { PublicSettings } from '@/lib/public-data';
+import { machineryCategories, services } from '@/lib/catalog';
 
 /** Renders one or more schema.org objects as JSON-LD. "<" is escaped so content can't close the tag. */
 export default function JsonLd({ data }: { data: object | object[] }) {
@@ -34,6 +35,11 @@ export function siteSchema(settings: PublicSettings) {
     },
     areaServed: AREAS_SERVED.map((name) => ({ '@type': 'Country', name })),
     knowsLanguage: ['en', 'zh'],
+    knowsAbout: [
+      'Importing machinery from China',
+      ...machineryCategories.map((c) => c.name),
+      ...services.map((s) => s.name),
+    ],
     contactPoint: [
       {
         '@type': 'ContactPoint',

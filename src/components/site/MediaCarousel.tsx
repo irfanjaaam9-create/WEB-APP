@@ -12,8 +12,24 @@ export default function MediaCarousel({ items, dark = true }: { items: CarouselM
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const count = items.length;
   const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
+  // Only start playing (and downloading) videos once the carousel is near the viewport.
+  const root = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || inView) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setInView(true);
+        io.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [inView, count]);
 
   useEffect(() => {
+    if (!inView) return;
     videos.current.forEach((v, i) => {
       if (!v) return;
       if (i === index) {
@@ -21,7 +37,7 @@ export default function MediaCarousel({ items, dark = true }: { items: CarouselM
         v.play().catch(() => undefined);
       } else v.pause();
     });
-  }, [index]);
+  }, [index, inView]);
 
   useEffect(() => {
     if (count < 2 || items[index]?.type === 'video') return;
@@ -32,7 +48,7 @@ export default function MediaCarousel({ items, dark = true }: { items: CarouselM
   if (!count) return null;
 
   return (
-    <div className={dark ? 'text-white' : 'text-ink'}>
+    <div ref={root} className={dark ? 'text-white' : 'text-ink'}>
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink md:aspect-[16/8]">
         {items.map((m, i) => (
           <div key={m.src} className={`absolute inset-0 transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>

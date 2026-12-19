@@ -7,6 +7,8 @@ import Marquee from '@/components/site/Marquee';
 import Reveal from '@/components/site/Reveal';
 import SectionHead from '@/components/site/SectionHead';
 import CtaBand from '@/components/site/CtaBand';
+import OptimizedImg from '@/components/site/OptimizedImg';
+import LazyVideo from '@/components/site/LazyVideo';
 import { getPublicSettings, getPublishedCases, mergeCategories } from '@/lib/public-data';
 import { getCategory, services } from '@/lib/catalog';
 import type { Metadata } from 'next';
@@ -209,13 +211,16 @@ export default async function HomePage() {
           category={wood}
           media={
             <div className="grid h-full grid-cols-5 gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/media/wood-chipper-inspection.jpg" alt="Wood chipper inspection" className="col-span-3 h-full min-h-[420px] w-full object-cover" loading="lazy" />
+              <div className="relative col-span-3 h-full min-h-[420px]">
+                <OptimizedImg src="/media/wood-chipper-inspection.jpg" alt="Wood chipper inspection" sizes="(min-width: 1024px) 420px, 60vw" className="object-cover" />
+              </div>
               <div className="col-span-2 grid gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/media/drum-chipper-inspection.jpg" alt="Drum chipper check" className="h-full w-full object-cover" loading="lazy" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/media/wood-chipper-wide.jpg" alt="Wood processing machines on the factory floor" className="h-full w-full object-cover" loading="lazy" />
+                <div className="relative h-full min-h-[200px]">
+                  <OptimizedImg src="/media/drum-chipper-inspection.jpg" alt="Drum chipper check" sizes="(min-width: 1024px) 280px, 40vw" className="object-cover" />
+                </div>
+                <div className="relative h-full min-h-[200px]">
+                  <OptimizedImg src="/media/wood-chipper-wide.jpg" alt="Wood processing machines on the factory floor" sizes="(min-width: 1024px) 280px, 40vw" className="object-cover" />
+                </div>
               </div>
             </div>
           }
@@ -228,7 +233,7 @@ export default async function HomePage() {
           category={roll}
           media={
             <div className="relative h-full min-h-[460px] overflow-hidden bg-ink">
-              <video src="/media/roll-forming-inspection.mp4" poster="/media/roll-forming-inspection-poster.jpg" muted loop playsInline autoPlay className="absolute inset-0 h-full w-full object-cover" />
+              <LazyVideo src="/media/roll-forming-inspection.mp4" poster="/media/roll-forming-inspection-poster.jpg" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute bottom-4 left-4 eyebrow bg-ink/70 px-3 py-2 text-white backdrop-blur">● Live footage · hydraulic cut check</div>
             </div>
           }
